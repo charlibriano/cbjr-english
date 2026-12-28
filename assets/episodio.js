@@ -7,13 +7,16 @@
      truque = uma regra curta e frases novas feitas com ela
      jogar  = rodada contra o relógio
      cena   = a conversa toda duas vezes: corrige no meio e tenta ser mais rápido na segunda
+     banda  = Quiz 013: três perguntas em inglês sobre o Charlie Brown Jr.
    Carrega antes do script do index.html, então só usa S, view, render, sfx etc. dentro
    das funções, quando tudo já existe. O progresso fica em S.ep e vai junto no save(). */
 const EPS=window.EPISODIOS||[];
 const EP_VOICE='assets/voz/';
+const EP_VOZ_V='?v=2';   // aumenta quando os áudios são regravados, para o navegador não tocar os antigos
+const EP_SEASON=2;       // aumenta quando os textos dos episódios mudam por completo
 const EP_REC=window.SpeechRecognition||window.webkitSpeechRecognition||null;
 const EP_BOX=[1,3,7,14,30];
-function epFresh(){return {days:[],done:{},ph:{},cur:null};}
+function epFresh(){return {v:EP_SEASON,days:[],done:{},ph:{},cur:null};}
 let E={};            // estado da tela atual (não é gravado)
 let epSel=null;      // episódio escolhido na tela inicial
 let epTr=false;      // tradução ligada
@@ -32,6 +35,11 @@ const epPlane=()=>`<linearGradient id="epfus" x1="0" y1="0" x2="0" y2="1"><stop 
   <path d="M10 15.800C22 18.600 32 19 42 19H94C100 19 105 18 108.500 16.800" stroke="#f2b705" stroke-width="1.6" fill="none"/>
   ${epRep(17,i=>`<rect x="${27+i*4}" y="10.400" width="1.900" height="2.800" rx=".8" fill="#2b3a55"/>`)}<path d="M99.500 9.500L105 11.600L104 13.300L98 12.800Z" fill="#1c2940"/><path d="M95 9v9M24 9v8" stroke="#7d8aa1" stroke-width=".7"/>
   <g stroke="#1a1216" stroke-width="1.1" stroke-linejoin="round"><path d="M55 21C55 19.500 57 19 60 19H69C71.500 19 72.500 20.500 72.500 23C72.500 25.500 71.500 27 69 27H60C57 26.500 55 24 55 21Z" fill="#dfe4ec"/><path d="M69 19C71.500 19 72.500 20.500 72.500 23C72.500 25.500 71.500 27 69 27Z" fill="#46536b"/><path d="M80 17.500L60 16.500L28 33L26 29.500L25 34.500L35 35.500Z" fill="#b4bdcc"/></g><path d="M74 18L38 33.500" stroke="#eef1f5" stroke-width="1.300"/>`;
+// Mala com volume: x,y é o canto de cima, w e h o tamanho, a e b as cores de sombra e luz.
+const epBag=(x,y,w,h,a,b)=>`<g stroke="#1a1216" stroke-width="1.500" stroke-linejoin="round"><path d="M${x+w*.32} ${y}v-7h${w*.36}v7" fill="none" stroke="#1a1216" stroke-width="3"/><rect x="${x+3}" y="${y+h-1}" width="5" height="4" rx="2" fill="#1a1216"/><rect x="${x+w-8}" y="${y+h-1}" width="5" height="4" rx="2" fill="#1a1216"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${a}"/></g><rect x="${x+w*.16}" y="${y+1.5}" width="${w*.78}" height="${h-5}" rx="4" fill="${b}"/>${epRep(3,i=>`<path d="M${x+w*(.3+i*.2)} ${y+5}v${h-12}" stroke="${a}" stroke-width="1.800" stroke-linecap="round"/>`)}<path d="M${x+w*.22} ${y+4}h${w*.3}" stroke="#fff" stroke-opacity=".5" stroke-width="1.500" stroke-linecap="round"/>`;
+// Luminária pendente com o brilho em volta.
+const epLamp=(x,y,c)=>`<path d="M${x} 0V${y-8}" stroke="#1a1216" stroke-width="1.500"/><circle cx="${x}" cy="${y+5}" r="34" fill="url(#eplamp)"/><path d="M${x-12} ${y+3}C${x-11} ${y-7} ${x+11} ${y-7} ${x+12} ${y+3}Z" fill="${c}" stroke="#1a1216" stroke-width="1.400" stroke-linejoin="round"/><ellipse cx="${x}" cy="${y+4}" rx="7" ry="3" fill="#fff3c4"/>`;
+const epLampDef='<radialGradient id="eplamp"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>';
 const EP_SCENE={
   airport:()=>`${epSky('epsk1',['#34406f','#8a5a86','#e08063','#f8b56c','#ffe0a0'])}<rect width="360" height="126" fill="url(#epsk1)"/>${epSun(214,112,9)}
     <g class="ep-bg-move">${epCloud(112,84,.8,'#d9826f','#ffd0a0')}${epCloud(206,30,.7,'#7d5a86','#d99a9a')}${epCloud(20,50,.9,'#a5688a','#eab09c')}${epCloud(290,66,.9,'#c4766f','#ffc89a')}</g>
@@ -42,12 +50,44 @@ const EP_SCENE={
     <rect width="360" height="22" fill="#16243a"/><rect y="20" width="360" height="3" fill="#33506f"/>${epRep(5,i=>`<rect x="${20+i*72}" y="8" width="34" height="4" rx="2" fill="#ffe9b0"/>`)}
     ${[30,104,256,330].map(x=>`<rect x="${x-3}" y="22" width="6" height="120" fill="#1f3350"/><rect x="${x-3}" y="22" width="1.800" height="120" fill="#4c6f96"/>`).join('')}<path d="M0 142H360V220H0Z" fill="#14202f"/><rect y="140" width="360" height="5" fill="#33506f"/>
     <path d="M190 145H238L262 220H166Z" fill="#f0a35f" opacity=".13"/><rect y="164" width="360" height="5" fill="#f2b705"/>`,
-  baggage:()=>`<rect width="360" height="220" fill="#1d4a4c"/><rect x="96" y="18" width="168" height="44" fill="#0b1c1d"/>${epRep(3,i=>`<rect x="108" y="${27+i*11}" width="${[96,120,70][i]}" height="5" fill="#f2b705"/>`)}<rect y="150" width="360" height="30" fill="#0f2526"/><g class="ep-bg-move"><rect x="70" y="114" width="46" height="38" rx="4" fill="#c4503c"/><rect x="136" y="104" width="34" height="48" rx="4" fill="#d9a441"/><rect x="206" y="118" width="58" height="34" rx="4" fill="#3b6f9c"/><path d="M84 114v-9h18v9M146 104v-9h14v9M224 118v-8h22v8" stroke="#0b1c1d" stroke-width="4" fill="none"/></g>${epRep(12,i=>`<rect x="${i*32}" y="158" width="18" height="5" fill="#1d4a4c"/>`)}`,
+  baggage:()=>`${epSky('epbg2',['#1b4347','#2f7073','#4a8f8c'])}<rect width="360" height="150" fill="url(#epbg2)"/>
+    <path d="M0 0H360V10L300 24H60L0 10Z" fill="#12302f"/>${epRep(4,i=>`<path d="M${66+i*62} 6h42l-4 9h-34Z" fill="#fff4cf"/>`)}
+    ${[36,324].map(x=>`<rect x="${x-9}" y="14" width="18" height="126" fill="#245a5c"/><rect x="${x-9}" y="14" width="5" height="126" fill="#5aa3a0"/>`).join('')}
+    <path d="M134 24v8M226 24v8" stroke="#1a1216" stroke-width="2"/><rect x="112" y="31" width="136" height="39" rx="3" fill="#0b1a1e" stroke="#1a1216" stroke-width="1.500"/><rect x="112" y="31" width="136" height="12" rx="3" fill="#f2b705"/><text x="133" y="40" font-family="Arial,sans-serif" font-size="8" font-weight="700" fill="#120e02">Baggage claim</text><path d="M118 36h9v5h-9ZM121 36v-2h3v2" fill="none" stroke="#120e02" stroke-width="1.300"/>
+    ${[['LA 8064','4','#9ff0b5'],['UA 0860','2','#ffd98c']].map((r,i)=>`<g font-family="Arial,sans-serif" font-size="7.500" font-weight="700" fill="${r[2]}"><text x="118" y="${53+i*11}">${r[0]}</text><text x="236" y="${53+i*11}">${r[1]}</text></g><circle cx="222" cy="${50.5+i*11}" r="2" fill="${r[2]}"/>`).join('')}
+    <rect x="66" y="76" width="42" height="44" rx="2" fill="#0d2426"/>${epRep(6,i=>`<rect x="${67.5+i*6.8}" y="77" width="5.400" height="42" fill="#1c4346"/>`)}<rect x="252" y="76" width="42" height="44" rx="2" fill="#0d2426"/>${epRep(6,i=>`<rect x="${253.5+i*6.8}" y="77" width="5.400" height="42" fill="#1c4346"/>`)}
+    <g class="ep-bg-move">${epBag(118,87,26,31,'#8f2f27','#d1543f')}${epBag(160,81,34,37,'#8f6c00','#f2b705')}${epBag(212,91,30,27,'#234f7d','#4486c4')}${epBag(18,86,30,32,'#5b2a5c','#9a4f98')}${epBag(306,88,34,30,'#2f5d2f','#5b9a52')}</g>
+    <path d="M0 118H360V132H0Z" fill="#23282e"/><path d="M0 118H360V121H0Z" fill="#59626c"/>${epRep(19,i=>`<path d="M${i*20-4} 121l-5 11" stroke="#111518" stroke-width="1.600"/>`)}<path d="M0 132H360V148H0Z" fill="#9fb0b5"/><path d="M0 132H360V135H0Z" fill="#dfe9ea"/><path d="M0 140H360" stroke="#6f8389" stroke-width="1"/>
+    <path d="M0 148H360V220H0Z" fill="#173a3d"/><path d="M130 148H230L262 220H98Z" fill="#8fd0c8" opacity=".12"/><path d="M0 158H360" stroke="#f2b705" stroke-width="4"/>`,
   taxi:()=>`${epSky('epsk3',['#5b3268','#b9495c','#ea7348','#ffbe6b'])}<rect width="360" height="114" fill="url(#epsk3)"/>${epSun(180,107,11)}<g class="ep-bg-move">${epCloud(112,52,.9,'#a44560','#f0906a')}${epCloud(204,74,.7,'#d9654f','#ffc07f')}${epCloud(30,30,.9,'#7c3c66','#cf6a68')}${epCloud(290,46,.8,'#a44560','#f0906a')}</g><path d="M0 112C40 100 70 108 110 106C140 104 150 111 176 110C216 106 250 104 280 108C320 100 340 106 360 104V120H0Z" fill="#5d2c4c"/><rect y="112" width="360" height="110" fill="#38203a"/><g class="ep-bg-move">${[24,92,276,334].map((x,i)=>`<path d="M${x} 124q-3-40 4-${i%2?66:54}" stroke="#1d1020" stroke-width="5" fill="none"/>${[-24,-10,8,22].map(d=>`<path d="M${x+4} ${i%2?58:70}q${d/2}-14 ${d} 6" stroke="#1d1020" stroke-width="6" fill="none" stroke-linecap="round"/>`).join('')}`).join('')}</g><path d="M150 112h60l70 108H80Z" fill="#251427"/><path d="M178 120h4l3 20h-10ZM173 152h14l5 40h-24Z" fill="#f2b705"/>`,
-  hotel:()=>`<rect width="360" height="220" fill="#5a2436"/>${epRep(9,i=>`<rect x="${i*44}" width="20" height="150" fill="#662b3f"/>`)}<rect x="110" y="26" width="140" height="84" fill="#2c1019"/>${epRep(15,i=>`<rect x="${120+(i%5)*26}" y="${36+Math.floor(i/5)*24}" width="16" height="16" fill="#7d3a50"/><circle cx="${128+(i%5)*26}" cy="${44+Math.floor(i/5)*24}" r="${i===7?5:3}" fill="#f2b705"/>`)}<rect y="146" width="360" height="74" fill="#33121d"/><rect y="146" width="360" height="8" fill="#c98f2c"/><circle cx="40" cy="58" r="20" fill="#ffd98a"/><circle cx="320" cy="58" r="20" fill="#ffd98a"/>`,
-  cafe:()=>`<rect width="360" height="220" fill="#27513f"/><rect x="60" y="20" width="240" height="110" fill="#a9d6d9"/><path d="M60 130V96l40-18 50 22 60-30 90 34v26Z" fill="#6ba38f"/><path d="M176 20h8v110h-8Z" fill="#183429"/><path d="M46 14H314V36${epRep(8,i=>`q-17 18-33.5 0`)}Z" fill="#e8dcc0"/><rect y="150" width="360" height="70" fill="#3b2517"/><rect y="150" width="360" height="7" fill="#7a4d2b"/><g class="ep-bg-move"><path d="M160 128h36v16q-2 8-18 8t-18-8Z" fill="#fff6e3"/><path d="M196 132q14 0 10 10t-13 4" stroke="#fff6e3" stroke-width="4" fill="none"/><path d="M170 120q-6-8 0-15t0-15M184 120q-6-8 0-15t0-15" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none"/></g>`,
+  hotel:()=>`${epLampDef}${epSky('epbg4',['#4a1a2a','#7a3145','#5a2234'])}<rect width="360" height="150" fill="url(#epbg4)"/>
+    ${epRep(10,i=>`<rect x="${i*38-6}" y="0" width="30" height="148" rx="1" fill="#6d2a3d" stroke="#3b1220" stroke-width="1.200"/><path d="M${i*38-3} 3v142" stroke="#a3526a" stroke-width="1"/>`)}<rect y="0" width="360" height="9" fill="#2a0d16"/><rect y="9" width="360" height="2.500" fill="#c98f2c"/>
+    <text x="180" y="29" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#f2b705" stroke="#2a0d16" stroke-width="2.500" paint-order="stroke">Ocean Hotel</text>
+    <rect x="116" y="37" width="128" height="72" rx="3" fill="#3a1c12" stroke="#1a1216" stroke-width="2"/><rect x="119" y="40" width="122" height="66" fill="#5f3320"/>
+    ${epRep(15,i=>{const x=122+(i%5)*23.6,y=43+Math.floor(i/5)*21;return `<rect x="${x}" y="${y}" width="20" height="17.500" fill="#2a120b"/><path d="M${x} ${y+17.5}h20" stroke="#a5683f" stroke-width="1.500"/>${i===7?`<rect x="${x+3}" y="${y+6}" width="14" height="9.500" fill="#fff6e3" stroke="#1a1216" stroke-width=".9"/><path d="M${x+3} ${y+6}l7 5 7-5" fill="none" stroke="#1a1216" stroke-width=".9"/><circle cx="${x+10}" cy="${y+11.5}" r="1.700" fill="#b8302c"/>`:i%4===1?'':`<path d="M${x+10} ${y+1}v4" stroke="#c98f2c" stroke-width="1"/><circle cx="${x+10}" cy="${y+7}" r="2.300" fill="none" stroke="#f2b705" stroke-width="1.600"/><path d="M${x+10} ${y+9.5}v5.500M${x+10} ${y+13}h2.200M${x+10} ${y+15}h2.200" stroke="#f2b705" stroke-width="1.400"/>`}`;})}
+    ${epLamp(76,46,'#c98f2c')}${epLamp(284,46,'#c98f2c')}
+    ${[14,346].map((x,k)=>`<path d="M${x-10} 126h20l-3 20h-14Z" fill="#c98f2c" stroke="#1a1216" stroke-width="1.500"/>${[-26,-14,0,14,26].map(d=>`<path d="M${x} 126C${x+d*.3} ${108-Math.abs(d)*.2} ${x+d*.8} 96 ${x+d} ${88+Math.abs(d)*.7}C${x+d*.9+4} 104 ${x+d*.4+3} 114 ${x} 126Z" fill="${d%28?'#3f7a48':'#2b5a35'}" stroke="#1a1216" stroke-width="1.200"/>`).join('')}`).join('')}
+    <path d="M0 122H360V133H0Z" fill="#f0dfc8"/><path d="M0 122H360V125H0Z" fill="#fff8ea"/><path d="M40 131l22-7M128 131l30-6M236 131l18-6M300 131l24-7" stroke="#cdb594" stroke-width="1"/>
+    <g stroke="#1a1216" stroke-width="1.300"><path d="M168 121C168 111 190 111 190 121Z" fill="#f2b705"/><rect x="165" y="120" width="28" height="3.500" rx="1.500" fill="#8f6c00"/><circle cx="179" cy="112" r="2" fill="#f2b705"/></g><path d="M173 118c1-3 3-4 5-4" stroke="#fff3c4" stroke-width="1.400" fill="none" stroke-linecap="round"/>
+    <path d="M0 133H360V220H0Z" fill="#4a1f16"/>${epRep(7,i=>`<rect x="${i*54-8}" y="140" width="46" height="66" rx="2" fill="#5f2b1d" stroke="#2e110b" stroke-width="1.500"/>`)}`,
+  cafe:()=>`${epLampDef}<rect width="360" height="150" fill="#8a4a35"/>${epRep(11,r=>epRep(14,i=>`<rect x="${i*28-(r%2?14:0)}" y="${r*13}" width="26" height="11" fill="${['#9c5740','#a5624a','#934f3a'][(i*2+r)%3]}"/>`))}
+    <rect x="112" y="20" width="62" height="70" rx="2" fill="#2a1a12" stroke="#1a1216" stroke-width="1.500"/>${epSky('epwin',['#9fd4e4','#dff0e6'])}<rect x="116" y="24" width="54" height="62" fill="url(#epwin)"/><path d="M116 86V58h12V50h14v12h10V46h18v40Z" fill="#7fa3a8"/>${[[131,54],[136,54],[131,60],[156,51],[162,51],[156,58],[162,58],[156,65]].map(a=>`<rect x="${a[0]}" y="${a[1]}" width="3" height="4" fill="#fff0bd"/>`).join('')}<circle cx="125" cy="72" r="9" fill="#5c9a62"/><circle cx="118" cy="76" r="8" fill="#4a8553"/><path d="M143 24V86M116 52H170" stroke="#2a1a12" stroke-width="2.500"/><path d="M118 26l10 0-10 26ZM146 54h10l-10 26Z" fill="#fff" opacity=".25"/>
+    <g><circle cx="222" cy="36" r="30" fill="url(#eplamp)"/><rect x="186" y="22" width="74" height="26" rx="13" fill="#1d1412" stroke="#1a1216" stroke-width="1.500"/><path d="M204 28a8 8 0 1 0 3 13 7 7 0 0 1-3-13Z" fill="#f2b705"/><text x="212" y="33" font-family="Georgia,serif" font-size="8" fill="#fff3c4">Café</text><text x="212" y="43" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#f2b705">Luna</text></g>
+    <path d="M184 68H264" stroke="#1a1216" stroke-width="6"/><path d="M184 67.500H264" stroke="#c08a55" stroke-width="3.500"/>${[['#fff6e3',190],['#d1543f',204],['#fff6e3',218],['#4486c4',232],['#fff6e3',246]].map(c=>`<path d="M${c[1]} 56h9v6q0 3-3 3h-3q-3 0-3-3Z" fill="${c[0]}" stroke="#1a1216" stroke-width="1.200"/><path d="M${c[1]+9} 58q4 0 3 3t-3 2" fill="none" stroke="#1a1216" stroke-width="1.200"/>`).join('')}
+    <g stroke="#1a1216" stroke-width="1.500" stroke-linejoin="round"><rect x="150" y="84" width="60" height="36" rx="4" fill="#8b98a3"/><rect x="154" y="84" width="56" height="30" rx="4" fill="#d7e0e6"/><rect x="156" y="96" width="48" height="20" fill="#36424c"/><path d="M168 98v6h8v-6M186 98v6h8v-6" fill="#aab6bf"/></g><circle cx="163" cy="90" r="2.500" fill="#d1543f"/><circle cx="171" cy="90" r="2.500" fill="#f2b705"/><path d="M182 90h18" stroke="#8b98a3" stroke-width="2.500" stroke-linecap="round"/><path d="M168 109h8v4q0 2-4 2t-4-2ZM186 109h8v4q0 2-4 2t-4-2Z" fill="#fff6e3"/>
+    <g class="ep-bg-move"><path d="M172 80q-5-6 0-12t0-10M184 80q-5-6 0-12t0-12" stroke="#fff" stroke-opacity=".55" stroke-width="2.200" fill="none" stroke-linecap="round"/></g>
+    <rect x="276" y="22" width="70" height="66" rx="2" fill="#22302b" stroke="#b07a48" stroke-width="4"/>${epRep(4,i=>`<path d="M286 ${34+i*13}h${[30,24,33,27][i]}M330 ${34+i*13}h7" stroke="#e9efe6" stroke-width="2.200" stroke-linecap="round"/>`)}<rect x="14" y="22" width="70" height="66" rx="2" fill="#2a1a12"/><rect x="18" y="26" width="62" height="58" fill="url(#epwin)"/><path d="M18 84V62h20V54h18v14h24v16Z" fill="#7fa3a8"/><path d="M49 26V84M18 54H80" stroke="#2a1a12" stroke-width="2.500"/>
+    ${epLamp(98,30,'#3f7d49')}${epLamp(268,30,'#3f7d49')}
+    <path d="M0 119H360V130H0Z" fill="#c08a55"/><path d="M0 119H360V122H0Z" fill="#e8b985"/><path d="M0 130H360V220H0Z" fill="#24493a"/>${epRep(18,i=>`<path d="M${i*21} 130V220" stroke="#183429" stroke-width="2"/>`)}`,
   beach:()=>`<rect width="360" height="220" fill="#3aa0a8"/>${epSky('epsk6',['#6fb3c4','#f3c58d','#ffd98f','#fff0c0'])}<rect width="360" height="92" fill="url(#epsk6)"/>${epSun(238,82,9)}<g class="ep-bg-move">${epCloud(108,34,.9,'#f6d9b4','#ffffff')}${epCloud(206,52,.6,'#f8cf9c','#fff6df')}${epCloud(20,48,.9,'#f0cfae','#ffffff')}${epCloud(290,28,.9,'#e8d3bd','#ffffff')}</g><rect y="90" width="360" height="54" fill="#1f7f8d"/><g class="ep-bg-move">${epRep(3,i=>`<path d="M-20 ${102+i*15}${epRep(10,()=>'q20-8 40 0')}" stroke="#bfe9e4" stroke-width="3" fill="none"/>`)}</g>${epRep(6,i=>`<rect x="${238-(11-i)*1.1}" y="${93+i*7}" width="${(11-i)*2.2}" height="2" rx="1" fill="#fff0c0" opacity="${.85-i*.1}"/>`)}<path d="M0 146Q180 130 360 146V220H0Z" fill="#e2b06a"/><path d="M150 90h60M160 90v40M200 90v40" stroke="#5d3a22" stroke-width="5"/>`,
-  stage:()=>`<rect width="360" height="220" fill="#1a0f2b"/><g class="ep-bg-move"><path d="M60 0L10 200H150Z" fill="#e0467c" opacity=".5"/><path d="M180 0L110 210H250Z" fill="#f2b705" opacity=".55"/><path d="M300 0L220 200H350Z" fill="#3d8fe0" opacity=".5"/></g><rect width="360" height="12" fill="#08040f"/>${[60,120,180,240,300].map(x=>`<circle cx="${x}" cy="13" r="8" fill="#ffe9a8"/>`).join('')}<rect x="8" y="96" width="50" height="80" fill="#08040f"/><rect x="302" y="96" width="50" height="80" fill="#08040f"/>${[33,327].map(x=>`<circle cx="${x}" cy="116" r="12" fill="#2b2140"/><circle cx="${x}" cy="150" r="18" fill="#2b2140"/>`).join('')}<rect y="176" width="360" height="44" fill="#08040f"/>${epRep(16,i=>`<circle cx="${i*24+6}" cy="${206+(i%3)*4}" r="13" fill="#000"/>`)}`
+  stage:()=>`<linearGradient id="epb1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5b9a" stop-opacity=".75"/><stop offset="1" stop-color="#ff5b9a" stop-opacity="0"/></linearGradient><linearGradient id="epb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a" stop-opacity=".8"/><stop offset="1" stop-color="#f2b705" stop-opacity="0"/></linearGradient><linearGradient id="epb3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6bb6ff" stop-opacity=".75"/><stop offset="1" stop-color="#3d8fe0" stop-opacity="0"/></linearGradient>${epSky('epbg7',['#120a22','#2d1747','#4b2160'])}<rect width="360" height="140" fill="url(#epbg7)"/>
+    <path d="M150 84l22-30h16l-9 20h20l-34 40 8-24h-20Z" transform="translate(5 -10)" fill="#f2b705" opacity=".28"/>
+    <g class="ep-bg-move"><path d="M60 20L-10 170H110Z" fill="url(#epb1)"/><path d="M120 20L70 170H190Z" fill="url(#epb3)"/><path d="M180 20L128 170H232Z" fill="url(#epb2)"/><path d="M240 20L170 170H290Z" fill="url(#epb1)"/><path d="M300 20L250 170H370Z" fill="url(#epb3)"/></g>
+    <path d="M0 6H360M0 18H360" stroke="#8d86a3" stroke-width="2.500"/><path d="M0 18${epRep(30,i=>`L${i*12+6} ${i%2?18:6}`)}" stroke="#6c6584" stroke-width="1.500" fill="none"/>${[60,120,180,240,300].map((x,i)=>`<path d="M${x-7} 18h14l3 9h-20Z" fill="#17121f" stroke="#0a0710" stroke-width="1.200"/><ellipse cx="${x}" cy="27" rx="8.500" ry="3" fill="${['#ffb3d2','#bfe0ff','#fff3c4'][[0,1,2,0,1][i]]}"/>`).join('')}
+    ${[[22,1],[292,1],[104,0],[232,0]].map(a=>{const w=a[1]?48:26,h=a[1]?62:30,y=a[1]?72:98;return `<rect x="${a[0]}" y="${y}" width="${w}" height="${h}" rx="3" fill="#15101d" stroke="#07050b" stroke-width="1.800"/><rect x="${a[0]+3}" y="${y+3}" width="${w-6}" height="7" rx="1" fill="#f2b705"/>${a[1]?[[13,27],[35,27],[13,48],[35,48]].map(c=>`<circle cx="${a[0]+c[0]}" cy="${y+c[1]}" r="9" fill="#2c2338" stroke="#4b3f5e" stroke-width="1.500"/><circle cx="${a[0]+c[0]}" cy="${y+c[1]}" r="3" fill="#0e0a14"/>`).join(''):`<circle cx="${a[0]+13}" cy="${y+20}" r="7.500" fill="#2c2338" stroke="#4b3f5e" stroke-width="1.500"/>`}`;}).join('')}
+    <g stroke="#0e0a14" stroke-width="1.500"><path d="M148 82v46M212 82v46" stroke="#a9a3ba" stroke-width="1.800"/><ellipse cx="148" cy="82" rx="15" ry="3" fill="#f2c84a"/><ellipse cx="212" cy="82" rx="15" ry="3" fill="#f2c84a"/><path d="M155 90h22v14h-22ZM183 90h22v14h-22Z" fill="#b3273d"/><ellipse cx="166" cy="90" rx="11" ry="3.500" fill="#f7efe2"/><ellipse cx="194" cy="90" rx="11" ry="3.500" fill="#f7efe2"/><circle cx="180" cy="114" r="18" fill="#b3273d"/><circle cx="180" cy="114" r="14.500" fill="#f7efe2"/><path d="M142 108h16v12h-16ZM202 106h18v18h-18Z" fill="#b3273d"/><ellipse cx="150" cy="108" rx="8" ry="2.800" fill="#f7efe2"/><ellipse cx="211" cy="106" rx="9" ry="3" fill="#f7efe2"/></g><path d="M183 104l-9 12h6l-3 9 10-13h-6l4-8Z" fill="#f2b705" stroke="#0e0a14" stroke-width="1"/>
+    <path d="M0 130H360V152H0Z" fill="#2a1c3b"/><path d="M0 130H360V133H0Z" fill="#6d4b8c"/><path d="M0 152H360V220H0Z" fill="#08050d"/>${epRep(8,i=>`<path d="M${24+i*46} 150v5h14v-5q-7-5-14 0Z" fill="#17121f"/>`)}
+    ${epRep(17,i=>`<path d="M${i*23-8} 222c0-22 6-24 7-32c-4-5-3-17 7-17s11 12 7 17c1 8 8 10 8 32Z" transform="translate(0 ${(i*7)%11})" fill="#120b1c" stroke="#3b2555" stroke-width="1"/>`)}`
 };
 function epCast(ep,w){return w==='a'?{name:'Alexandre',look:'alexandre'}:ep.cast[w];}
 // mood = expressão de quem está em destaque: n normal, h contente, w preocupado, a bravo, s surpreso
@@ -76,7 +116,7 @@ function epPlay(id,text,opt){
   const me=epPlayId;
   const words=()=>opt.lit?document.querySelectorAll('.ep-en span'):[];
   const finish=()=>{if(me!==epPlayId)return;cancelAnimationFrame(epRaf);words().forEach(w=>w.classList.add('lit'));radioDuck(false);epTalk(false);if(opt.end)opt.end();};
-  epAudio.src=EP_VOICE+id+'.mp3';epAudio.playbackRate=opt.rate||1;
+  epAudio.src=EP_VOICE+id+'.mp3'+EP_VOZ_V;epAudio.playbackRate=opt.rate||1;
   epAudio.onended=finish;
   // Se o arquivo não carregar, cai na voz do próprio navegador.
   epAudio.onerror=()=>{if(me!==epPlayId)return;if(hasSpeech)speak(text,opt.rate||1);finish();};
@@ -100,7 +140,9 @@ function epPlay(id,text,opt){
 
 /* ---------- progresso ---------- */
 function epS(){if(!S.ep||typeof S.ep!=='object')S.ep=epFresh();
-  if(S.ep.cur&&S.ep.cur.v!==2)S.ep.cur=null;   // episódio aberto numa versão anterior: recomeça
+  // Os episódios foram reescritos: recomeça a temporada e guarda os dias já feitos. XP e sequência não mudam.
+  if(S.ep.v!==EP_SEASON)S.ep=Object.assign(epFresh(),{days:S.ep.days||[]});
+  if(S.ep.cur&&S.ep.cur.v!==3)S.ep.cur=null;
   for(const k in epFresh())if(S.ep[k]===undefined)S.ep[k]=epFresh()[k];return S.ep;}
 function epNextN(){const d=epS().done;for(let i=0;i<EPS.length;i++)if(!d[i])return i;return -1;}
 function epDue(except){const p=epS().ph,t=ymd();return Object.keys(p).filter(k=>p[k].due<=t&&+k.split(':')[0]!==except&&EPS[+k.split(':')[0]]);}
@@ -122,7 +164,7 @@ function vEpHome(){
     const going=c&&c.n===n,did=d.done[n];
     card=`<div class="ep-card">${epStage(ep,'o','')}<div class="ep-body">
       <div class="muted small">Episódio ${n+1}. ${esc(ep.pt)}. Cerca de 10 min</div><h1>${esc(ep.title)}</h1><p class="rc">${esc(ep.recap)}</p>
-      <div class="ep-steps">${(epDue(n).length?[`Rever ${Math.min(4,epDue(n).length)}`]:[]).concat(['Ouvir','Falar','Truque','Jogar','Cena']).map((t,k)=>`<span><i>${k+1}</i>${t}</span>`).join('')}</div>
+      <div class="ep-steps">${(epDue(n).length?[`Rever ${Math.min(4,epDue(n).length)}`]:[]).concat(['Ouvir','Falar','Truque','Jogar','Cena','Quiz 013']).map((t,k)=>`<span><i>${k+1}</i>${t}</span>`).join('')}</div>
       <button class="btn" data-act="epStart" data-arg="${n}">${going?'Continuar episódio':did?'Ver de novo':'Começar episódio'}</button></div></div>`;
   }else{
     card=`<div class="ep-card">${epStage(EPS[EPS.length-1],'o','')}<div class="ep-body"><h1>Temporada 1 completa</h1><p class="rc">Você viu os ${EPS.length} episódios. ${due?`Tem ${due} ${due===1?'frase esperando':'frases esperando'} revisão hoje.`:'As frases voltam para revisão nos próximos dias. Toque num número para ver de novo.'}</p>
@@ -139,7 +181,7 @@ function vEpHome(){
 
 /* ---------- episódio ---------- */
 function epEnter(){epStopAudio();epRecStop();clearTimeout(E.timer);clearTimeout(E.go);E={};}
-function epSteps(c){return c.n<0?['rever']:(c.rv&&c.rv.length?['rever']:[]).concat(['ouvir','falar','truque','jogar','cena']);}
+function epSteps(c){return c.n<0?['rever']:(c.rv&&c.rv.length?['rever']:[]).concat(['ouvir','falar','truque','jogar','cena','banda']);}
 // Partes do ouvir: 0 palavras, 1 cena sem legenda, 2 e 3 perguntas, da 4 em diante uma fala por vez.
 const EP_L0=4;
 function epLen(c,s){
@@ -148,6 +190,7 @@ function epLen(c,s){
   if(s==='truque')return EPS[c.n].build.length;
   if(s==='jogar')return c.gt||6;
   if(s==='cena')return EPS[c.n].speak.length*2;
+  if(s==='banda')return EPS[c.n].band.length;
   return c.rv.length;
 }
 function epBar(c){
@@ -162,6 +205,7 @@ function vEp(){
   if(c.step==='cena'&&!E.on)return epVSceneIntro(c);
   if(['falar','rever','truque','cena'].includes(c.step))return epVSpeak(c);
   if(c.step==='jogar')return epVGame(c);
+  if(c.step==='banda')return epVBand(c);
   return epVEnd(c);
 }
 function epGo(step){
@@ -186,6 +230,7 @@ function epAuto(){
   else if(c.step==='ouvir'&&c.i>=EP_L0)epHear();
   else if(c.step==='falar'&&c.i>=0)epHearThem();
   else if(c.step==='rever')epHearThem();
+  else if(c.step==='banda')epHearBand();
 }
 
 /* 1. Ouvir */
@@ -232,9 +277,9 @@ function epQuiz(k){
 }
 
 /* 2. Falar (e 4. Rever) */
-const EP_NUM={zero:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',ten:'10',twenty:'20',thirty:'30'};
+const EP_NUM={zero:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',ten:'10',twelve:'12',thirteen:'13',twenty:'20',thirty:'30'};
 // Palavras de som igual ou quase igual não contam como erro: o microfone escolhe uma delas ao acaso.
-const EP_SAME={too:'2',to:'2',for:'4',hear:'here',their:'there',by:'buy',bye:'buy',dad:'dad',wifi:'wifi',okay:'ok',favourite:'favorite'};
+const EP_SAME={junior:'jr',too:'2',to:'2',for:'4',hear:'here',their:'there',by:'buy',bye:'buy',dad:'dad',wifi:'wifi',okay:'ok',favourite:'favorite'};
 function epTok(s){return norm(String(s).replace(/wi[- ]?fi/ig,'wifi').replace(/goodnight/ig,'good night').replace(/-/g,' ')).split(' ').filter(Boolean).map(w=>EP_NUM[w]||EP_SAME[w]||w);}
 // Compara o que foi dito com uma resposta aceita (maior sequência em comum).
 function epMatch(said,target){
@@ -426,6 +471,24 @@ function epGameEnd(ok){
   E.go=setTimeout(epGameRound,ok?1300:2600);
 }
 
+/* 6. Quiz 013: a banda em inglês */
+function epHearBand(){const c=S.ep.cur;epPlay(`e${c.n+1}k${c.i}`,EPS[c.n].band[c.i].q);}
+function epVBand(c){
+  const b=EPS[c.n].band[c.i],on=E.sel!=null;
+  if(!E.opts)E.opts=shuffle(b.o);
+  return `<div class="epv">${epBar(c)}<div class="ep-013"><span>Quiz 013</span></div><div class="ep-mid">
+      <div class="ep-say"><p class="q" lang="en" style="margin:0">${esc(b.q)}</p>${epTr||on?`<p class="muted">${esc(b.pt)}</p>`:''}${on?'':'<div class="ep-tools"><button data-act="epHearBand">Ouvir</button><button data-act="epTradBand">Tradução</button></div>'}</div>
+      <div class="opts ep-duo">${E.opts.map((o,k)=>`<button class="opt ${on?(o===b.o[0]?'right':k===E.sel?'wrong':''):''}" data-act="epBandPick" data-arg="${k}" ${on?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+      ${on?`<div class="ep-note" role="status"><p lang="en"><strong>${esc(b.en)}</strong></p><p class="muted small">${esc(b.note)}</p></div>`:''}</div>
+    <div class="ep-end">${on?`<button class="btn" data-act="epAdvance">${c.i===EPS[c.n].band.length-1?'Fechar o episódio':'Próxima pergunta'}</button>`:''}</div></div>`;
+}
+function epBandPick(k){
+  if(E.sel!=null)return;
+  const c=S.ep.cur,b=EPS[c.n].band[c.i];epStopAudio();E.sel=k;c.tot++;
+  const ok=E.opts[k]===b.o[0];if(ok){c.ok++;epGain(15);}
+  sfx(ok?'ok':'bad');touch();save();render();
+}
+
 /* fim */
 function epFinish(c){
   const d=S.ep,today=ymd();
@@ -452,7 +515,7 @@ function epBegin(n){
   const d=epS();
   if(!(d.cur&&d.cur.n===n&&d.cur.step!=='fim')){
     const rv=shuffle(epDue(n)).slice(0,n<0?8:4);
-    d.cur={v:2,n,step:rv.length?'rever':'ouvir',i:0,xp:0,ok:0,tot:0,rv};
+    d.cur={v:3,n,step:rv.length?'rever':'ouvir',i:0,xp:0,ok:0,tot:0,rv};
   }
   epEnter();epTr=false;view='ep';touch();save();render();window.scrollTo(0,0);epAuto();
 }
@@ -474,6 +537,7 @@ const EP_ACT={
   epWriteOk:()=>{const el=document.getElementById('epin'),v=el?el.value.trim():'';if(!v){E.msg='Escreva a frase antes de verificar.';render();return;}epAnswer([v],true);},
   epRetry:()=>{epStopAudio();E.res=null;E.msg='';render();if(!E.write&&EP_REC)epMic();else{const el=document.getElementById('epin');if(el)el.focus();}},
   epSkip:epAdvance,
+  epHearBand,epBandPick:a=>epBandPick(+a),epTradBand:()=>{epTr=true;render();},
   epWord:a=>{const c=S.ep.cur;epPlay(`e${c.n+1}w${a}`,EPS[c.n].words[+a].en);},
   epBlindAgain:()=>{E.blEnd=false;epBlind(0);},
   epSceneOn:()=>{const k=E.write;epEnter();E.write=k;E.on=true;render();epHearThem();},

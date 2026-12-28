@@ -1,7 +1,7 @@
 window.CONTEUDO=window.CONTEUDO||{};
 window.CONTEUDO.A1={
  "level": "A1",
- "version": 1,
+ "version": 2,
  "bossIntro": "Prova final do mundo A1: questões de todas as fases misturadas. Faça 80% ou mais para derrotar o chefão e abrir o mundo A2.",
  "phases": [
   {
@@ -9,22 +9,22 @@ window.CONTEUDO.A1={
    "explanation": "O verbo **to be** é o \"ser\" e o \"estar\" do inglês. A forma muda com a pessoa: **I am**, **he/she/it is**, **you/we/they are**. Na conversa, quase sempre se usa a forma curta: **I'm**, **she's**, **we're**.\n\nPara negar, coloque **not** depois do verbo: **I'm not**, **he isn't**, **they aren't**. Para perguntar, o verbo vai para o começo: **Are you ready?**\n\nErro típico de brasileiro: sumir com o verbo, como em \"She happy\" ou \"I tired\". Em inglês ele é obrigatório: **She is happy**, **I am tired**.",
    "examples": [
     {
-     "en": "I'm at the beach.",
-     "pt": "Estou na praia."
+     "en": "I'm a fan of Charlie Brown Jr.",
+     "pt": "Eu sou fã do Charlie Brown Jr."
     },
     {
-     "en": "The band is on stage.",
-     "pt": "A banda está no palco."
+     "en": "The band is from Santos.",
+     "pt": "A banda é de Santos."
     },
     {
-     "en": "Are you a skater?",
-     "pt": "Você é skatista?"
+     "en": "Are you a fan too?",
+     "pt": "Você também é fã?"
     }
    ],
    "exercises": [
     {
      "type": "mcq",
-     "prompt": "They ___ at the skate park.",
+     "prompt": "Chorão and Champignon ___ on the first album.",
      "options": [
       "is",
       "are",
@@ -32,11 +32,11 @@ window.CONTEUDO.A1={
       "be"
      ],
      "answer": 1,
-     "explain": "They pede are."
+     "explain": "Duas pessoas (they) pedem are."
     },
     {
      "type": "mcq",
-     "prompt": "I ___ a big fan of rock.",
+     "prompt": "I ___ a big fan of Charlie Brown Jr.",
      "options": [
       "am",
       "is",
@@ -48,7 +48,7 @@ window.CONTEUDO.A1={
     },
     {
      "type": "mcq",
-     "prompt": "___ she your sister?",
+     "prompt": "___ Santos a big city?",
      "options": [
       "Is",
       "Are",
@@ -56,11 +56,11 @@ window.CONTEUDO.A1={
       "Be"
      ],
      "answer": 0,
-     "explain": "Na pergunta, o verbo vem antes do sujeito: Is she...?"
+     "explain": "Na pergunta, o verbo vem antes do sujeito: Is Santos...?"
     },
     {
      "type": "mcq",
-     "prompt": "The guitar ___ new.",
+     "prompt": "The album ___ from 1997.",
      "options": [
       "are",
       "is",
@@ -68,7 +68,7 @@ window.CONTEUDO.A1={
       "be"
      ],
      "answer": 1,
-     "explain": "The guitar é uma coisa só (it), então usa is."
+     "explain": "The album é uma coisa só (it), então usa is."
     },
     {
      "type": "fill",
@@ -81,16 +81,16 @@ window.CONTEUDO.A1={
     },
     {
      "type": "fill",
-     "prompt": "He ___ not at home today.",
-     "hint": "verbo to be para he",
+     "prompt": "\"Te Levar\" ___ not a new song.",
+     "hint": "verbo to be para uma coisa só (it)",
      "answers": [
       "is"
      ],
-     "explain": "He pede is. A negativa é is not (isn't)."
+     "explain": "Uma música (it) pede is. A negativa é is not (isn't)."
     },
     {
      "type": "fill",
-     "prompt": "I ___ tired after surfing.",
+     "prompt": "I ___ happy with this song.",
      "hint": "verbo to be para I",
      "answers": [
       "am"
@@ -108,12 +108,12 @@ window.CONTEUDO.A1={
     },
     {
      "type": "order",
-     "answer": "Is the drummer on stage now?",
+     "answer": "Is this song on the first album?",
      "explain": "Pergunta: Is + sujeito + resto da frase."
     },
     {
      "type": "order",
-     "answer": "We are not at the beach today.",
+     "answer": "We are not at the show today.",
      "explain": "Negativa: sujeito + are + not."
     },
     {
@@ -126,12 +126,12 @@ window.CONTEUDO.A1={
     },
     {
      "type": "translate",
-     "pt": "Ela está no palco.",
+     "pt": "O disco é de 1997.",
      "answers": [
-      "She is on stage.",
-      "She is on the stage."
+      "The album is from 1997.",
+      "The record is from 1997."
      ],
-     "explain": "She is (She's) + on stage."
+     "explain": "The album is (it) + from + ano."
     },
     {
      "type": "translate",
@@ -151,8 +151,8 @@ window.CONTEUDO.A1={
     },
     {
      "type": "fix",
-     "sentence": "She happy with the new board.",
-     "answer": "She is happy with the new board.",
+     "sentence": "She happy with the new album.",
+     "answer": "She is happy with the new album.",
      "explain": "Faltou o verbo to be: She is happy."
     },
     {
@@ -163,17 +163,17 @@ window.CONTEUDO.A1={
     },
     {
      "type": "listen",
-     "text": "I am at the beach with my friends.",
-     "explain": "I am + lugar: I am at the beach."
+     "text": "I am at the show with my friends.",
+     "explain": "I am + lugar: I am at the show."
     },
     {
      "type": "listen",
-     "text": "The band is ready for the show.",
+     "text": "The band is from Santos.",
      "explain": "The band (it) pede is."
     },
     {
      "type": "listen",
-     "text": "Are you a skater?",
+     "text": "Are you a fan of the band?",
      "explain": "Pergunta com to be começa pelo verbo."
     },
     {
@@ -216,12 +216,12 @@ window.CONTEUDO.A1={
      "pt": "banda"
     },
     {
-     "en": "wave",
-     "pt": "onda"
+     "en": "album",
+     "pt": "disco"
     },
     {
-     "en": "at home",
-     "pt": "em casa"
+     "en": "city",
+     "pt": "cidade"
     }
    ],
    "lightning": [
@@ -231,7 +231,7 @@ window.CONTEUDO.A1={
      "fix": ""
     },
     {
-     "s": "She is on stage.",
+     "s": "The song is on the radio.",
      "ok": true,
      "fix": ""
     },
@@ -256,7 +256,7 @@ window.CONTEUDO.A1={
      "fix": ""
     },
     {
-     "s": "It is a new song.",
+     "s": "It is my favorite song.",
      "ok": true,
      "fix": ""
     },
@@ -266,19 +266,19 @@ window.CONTEUDO.A1={
      "fix": "He is tired."
     },
     {
-     "s": "I is happy.",
+     "s": "I is a fan of the band.",
      "ok": false,
-     "fix": "I am happy."
+     "fix": "I am a fan of the band."
     },
     {
-     "s": "They is at the beach.",
+     "s": "They is from Santos.",
      "ok": false,
-     "fix": "They are at the beach."
+     "fix": "They are from Santos."
     },
     {
-     "s": "She not is here.",
+     "s": "The album not is here.",
      "ok": false,
-     "fix": "She is not here."
+     "fix": "The album is not here."
     },
     {
      "s": "You is my friend.",
@@ -291,22 +291,22 @@ window.CONTEUDO.A1={
      "fix": "Is he a skater?"
     },
     {
-     "s": "We is fans of rock.",
+     "s": "We is fans of Charlie Brown Jr.",
      "ok": false,
-     "fix": "We are fans of rock."
+     "fix": "We are fans of Charlie Brown Jr."
     }
    ],
    "writing": [
     {
-     "task": "Apresente-se em 3 a 5 frases usando o verbo to be: seu nome, de onde você é, o que você faz e como está hoje.",
+     "task": "Apresente-se como fã em 3 a 5 frases com o verbo to be: seu nome, de onde você é, qual é a sua banda favorita e como você está hoje.",
      "models": [
-      "My name is Leo. I am from Brazil. I am a web developer. I am a big fan of rock. Today I am happy."
+      "My name is Alexandre. I am from Santos. I am a big fan of Charlie Brown Jr. My favorite song is \"Te Levar\". Today I am happy."
      ]
     },
     {
-     "task": "Descreva em 3 a 5 frases um dia na praia com os amigos, usando am, is e are.",
+     "task": "Descreva em 3 a 5 frases um show com os amigos, usando am, is e are.",
      "models": [
-      "We are at the beach today. The waves are big. My friend Leo is a surfer. I am not a surfer, I am a skater. We are very happy."
+      "We are at the show. The music is loud. My friends are happy. I am near the stage. It is a great night."
      ]
     }
    ]
@@ -316,22 +316,22 @@ window.CONTEUDO.A1={
    "explanation": "O **present simple** fala de rotina, hábito e fatos: **I skate every day.** Com **he/she/it**, o verbo ganha **-s**: **she plays**, **he surfs**. Depois de ch, sh, ss e o, é **-es**: **he watches**, **she goes**. E **have** vira **has**.\n\nNa negativa e na pergunta entra o ajudante **do/does** (negativa: **don't/doesn't**), e o verbo volta ao normal: **She doesn't play.** **Does he surf?**\n\nErro típico de brasileiro: esquecer o -s (\"he play\") ou colocar dois (\"does he plays\"). Regra: o -s aparece uma vez só, no ajudante ou no verbo.",
    "examples": [
     {
-     "en": "I skate every weekend.",
-     "pt": "Eu ando de skate todo fim de semana."
+     "en": "I listen to Charlie Brown Jr. every day.",
+     "pt": "Eu escuto Charlie Brown Jr. todo dia."
     },
     {
-     "en": "She plays the guitar.",
-     "pt": "Ela toca guitarra."
+     "en": "She plays \"Te Levar\" on the guitar.",
+     "pt": "Ela toca \"Te Levar\" na guitarra."
     },
     {
-     "en": "Do you surf?",
-     "pt": "Você surfa?"
+     "en": "Do you know this band?",
+     "pt": "Você conhece esta banda?"
     }
    ],
    "exercises": [
     {
      "type": "mcq",
-     "prompt": "He ___ to the beach every Sunday.",
+     "prompt": "He ___ to the skate park in Santos every Sunday.",
      "options": [
       "goes",
       "go",
@@ -343,7 +343,7 @@ window.CONTEUDO.A1={
     },
     {
      "type": "mcq",
-     "prompt": "___ you like rock music?",
+     "prompt": "___ you like Charlie Brown Jr.?",
      "options": [
       "Do",
       "Does",
@@ -355,7 +355,7 @@ window.CONTEUDO.A1={
     },
     {
      "type": "mcq",
-     "prompt": "She ___ like rap.",
+     "prompt": "She ___ know the lyrics.",
      "options": [
       "doesn't",
       "don't",
@@ -367,19 +367,19 @@ window.CONTEUDO.A1={
     },
     {
      "type": "mcq",
-     "prompt": "The band ___ every Friday.",
+     "prompt": "The radio ___ the band every Friday.",
      "options": [
-      "practices",
-      "practice",
-      "practicing",
-      "is practice"
+      "plays",
+      "play",
+      "playing",
+      "is play"
      ],
      "answer": 0,
-     "explain": "The band (it) pede -s: practices."
+     "explain": "The radio (it) pede -s: plays."
     },
     {
      "type": "fill",
-     "prompt": "My brother ___ skate videos every night.",
+     "prompt": "My brother ___ the acoustic show every night.",
      "hint": "verbo watch para he",
      "answers": [
       "watches"
@@ -388,17 +388,17 @@ window.CONTEUDO.A1={
     },
     {
      "type": "fill",
-     "prompt": "We ___ in the winter.",
-     "hint": "negativa do verbo surf para we",
+     "prompt": "We ___ this song at work.",
+     "hint": "negativa do verbo play para we",
      "answers": [
-      "don't surf",
-      "do not surf"
+      "don't play",
+      "do not play"
      ],
      "explain": "Negativa com we: don't + verbo."
     },
     {
      "type": "fill",
-     "prompt": "___ she play the drums?",
+     "prompt": "___ she sing \"Te Levar\"?",
      "hint": "ajudante da pergunta para she",
      "answers": [
       "does"
@@ -407,7 +407,7 @@ window.CONTEUDO.A1={
     },
     {
      "type": "fill",
-     "prompt": "My friend ___ two skateboards.",
+     "prompt": "My friend ___ all the albums.",
      "hint": "verbo have para he/she",
      "answers": [
       "has"
@@ -416,12 +416,12 @@ window.CONTEUDO.A1={
     },
     {
      "type": "order",
-     "answer": "Does your friend play the bass?",
+     "answer": "Does your friend know this band?",
      "explain": "Pergunta: Does + sujeito + verbo sem -s."
     },
     {
      "type": "order",
-     "answer": "They don't listen to pop music.",
+     "answer": "They don't listen to other bands.",
      "explain": "Negativa com they: don't + verbo."
     },
     {
@@ -435,19 +435,19 @@ window.CONTEUDO.A1={
     },
     {
      "type": "translate",
-     "pt": "Eu não trabalho aos domingos.",
+     "pt": "Eu não conheço esta música.",
      "answers": [
-      "I don't work on Sundays.",
-      "I do not work on Sundays."
+      "I don't know this song.",
+      "I do not know this song."
      ],
-     "explain": "Negativa com I: don't + work. Dia da semana usa on."
+     "explain": "Negativa com I: don't + know."
     },
     {
      "type": "translate",
-     "pt": "Você anda de skate?",
+     "pt": "Você conhece esta banda?",
      "answers": [
-      "Do you skate?",
-      "Do you ride a skateboard?"
+      "Do you know this band?",
+      "Do you know the band?"
      ],
      "explain": "Pergunta com you: Do you + verbo?"
     },
@@ -461,14 +461,14 @@ window.CONTEUDO.A1={
     },
     {
      "type": "fix",
-     "sentence": "He play the guitar every day.",
-     "answer": "He plays the guitar every day.",
+     "sentence": "He play this album every day.",
+     "answer": "He plays this album every day.",
      "explain": "Com he, o verbo ganha -s: plays."
     },
     {
      "type": "fix",
-     "sentence": "Does she likes the new song?",
-     "answer": "Does she like the new song?",
+     "sentence": "Does she likes this band?",
+     "answer": "Does she like this band?",
      "explain": "O -s já está no does; o verbo fica like."
     },
     {
@@ -478,24 +478,24 @@ window.CONTEUDO.A1={
     },
     {
      "type": "listen",
-     "text": "We don't surf when it rains.",
-     "explain": "Negativa com we: don't surf. It rains leva -s."
+     "text": "We don't skate when it rains.",
+     "explain": "Negativa com we: don't skate. It rains leva -s."
     },
     {
      "type": "listen",
-     "text": "Does he play in a band?",
-     "explain": "Pergunta com he: Does + play."
+     "text": "Does he know the lyrics?",
+     "explain": "Pergunta com he: Does + know."
     },
     {
      "type": "listen",
-     "text": "I listen to rock every morning.",
+     "text": "I listen to this album every morning.",
      "explain": "Com I, verbo sem -s."
     }
    ],
    "pairs": [
     {
-     "en": "surf",
-     "pt": "surfar"
+     "en": "lyrics",
+     "pt": "letra da música"
     },
     {
      "en": "listen",
@@ -526,8 +526,8 @@ window.CONTEUDO.A1={
      "pt": "noite"
     },
     {
-     "en": "Sunday",
-     "pt": "domingo"
+     "en": "radio",
+     "pt": "rádio"
     },
     {
      "en": "song",
@@ -541,7 +541,7 @@ window.CONTEUDO.A1={
      "fix": ""
     },
     {
-     "s": "I don't like pop music.",
+     "s": "I don't know this song.",
      "ok": true,
      "fix": ""
     },
@@ -551,7 +551,7 @@ window.CONTEUDO.A1={
      "fix": ""
     },
     {
-     "s": "They play every Friday.",
+     "s": "They play this song every Friday.",
      "ok": true,
      "fix": ""
     },
@@ -561,12 +561,12 @@ window.CONTEUDO.A1={
      "fix": ""
     },
     {
-     "s": "Do you have a guitar?",
+     "s": "Do you have the first album?",
      "ok": true,
      "fix": ""
     },
     {
-     "s": "He watches TV every day.",
+     "s": "He listens to the band every day.",
      "ok": true,
      "fix": ""
     },
@@ -576,19 +576,19 @@ window.CONTEUDO.A1={
      "fix": "She lives in Santos."
     },
     {
-     "s": "He don't surf.",
+     "s": "He don't know the band.",
      "ok": false,
-     "fix": "He doesn't surf."
+     "fix": "He doesn't know the band."
     },
     {
-     "s": "Do she like rock?",
+     "s": "Do she like this album?",
      "ok": false,
-     "fix": "Does she like rock?"
+     "fix": "Does she like this album?"
     },
     {
-     "s": "They plays in a band.",
+     "s": "They plays the first album.",
      "ok": false,
-     "fix": "They play in a band."
+     "fix": "They play the first album."
     },
     {
      "s": "I doesn't work on Sunday.",
@@ -596,52 +596,52 @@ window.CONTEUDO.A1={
      "fix": "I don't work on Sunday."
     },
     {
-     "s": "Does he plays the drums?",
+     "s": "Does he plays this song?",
      "ok": false,
-     "fix": "Does he play the drums?"
+     "fix": "Does he play this song?"
     },
     {
-     "s": "He have a new board.",
+     "s": "He have all the albums.",
      "ok": false,
-     "fix": "He has a new board."
+     "fix": "He has all the albums."
     }
    ],
    "writing": [
     {
-     "task": "Descreva sua rotina em 3 a 5 frases no presente simples, com pelo menos uma afirmativa, uma negativa e uma pergunta.",
+     "task": "Conte em 3 a 5 frases quando e como você escuta Charlie Brown Jr., com pelo menos uma afirmativa, uma negativa e uma pergunta.",
      "models": [
-      "I wake up at seven. I work from home. I don't work on Sundays. On weekends I listen to rock. Do you have a routine too?"
+      "I listen to Charlie Brown Jr. every day. I play the first album in the car. I don't listen to it at work. My wife knows all the lyrics. Do you know this band?"
      ]
     },
     {
-     "task": "Fale de um amigo em 3 a 5 frases, usando o -s da terceira pessoa (he/she).",
+     "task": "Fale de um amigo que também é fã, em 3 a 5 frases, usando o -s da terceira pessoa (he/she).",
      "models": [
-      "My friend Leo lives near the beach. He surfs every morning. He doesn't like cold water. He plays the guitar at night. Does he sleep? Not much!"
+      "My friend Ben loves the band. He has all the albums. He skates in Santos every Sunday. He doesn't play the guitar. He sings very loud."
      ]
     }
    ]
   },
   {
    "title": "Artigos: a, an e the",
-   "explanation": "**A** e **an** são o \"um/uma\": vêm antes de uma coisa no singular que ainda não foi definida. A escolha é pelo **som**, não pela letra: **an** antes de som de vogal (**an idea**, **an hour**), **a** antes de som de consoante (**a band**, **a university**).\n\n**The** é o \"o/a/os/as\": algo específico ou já mencionado. **I have a board. The board is new.**\n\nErros típicos de brasileiro: esquecer o **a** antes de profissão (é **She is a teacher**, não \"She is teacher\") e usar **the** para falar em geral (é **Music is life**, não \"The music is life\").",
+   "explanation": "**A** e **an** são o \"um/uma\": vêm antes de uma coisa no singular que ainda não foi definida. A escolha é pelo **som**, não pela letra: **an** antes de som de vogal (**an idea**, **an hour**), **a** antes de som de consoante (**a band**, **a university**).\n\n**The** é o \"o/a/os/as\": algo específico ou já mencionado. **I have an album. The album is from 1997.**\n\nErros típicos de brasileiro: esquecer o **a** antes de profissão (é **She is a teacher**, não \"She is teacher\") e usar **the** para falar em geral (é **Music is life**, não \"The music is life\").",
    "examples": [
     {
-     "en": "I have a skateboard. The skateboard is red.",
-     "pt": "Eu tenho um skate. O skate é vermelho."
+     "en": "I have a poster. The poster is from a show in Santos.",
+     "pt": "Eu tenho um pôster. O pôster é de um show em Santos."
     },
     {
      "en": "She is an artist.",
      "pt": "Ela é artista."
     },
     {
-     "en": "Surfing is fun.",
-     "pt": "Surfar é divertido."
+     "en": "Music is life.",
+     "pt": "Música é vida."
     }
    ],
    "exercises": [
     {
      "type": "mcq",
-     "prompt": "He is ___ engineer.",
+     "prompt": "I have ___ old album.",
      "options": [
       "an",
       "a",
@@ -649,11 +649,11 @@ window.CONTEUDO.A1={
       "(nada)"
      ],
      "answer": 0,
-     "explain": "Engineer começa com som de vogal: an engineer. E profissão pede artigo."
+     "explain": "Old começa com som de vogal: an old album."
     },
     {
      "type": "mcq",
-     "prompt": "I need ___ new guitar.",
+     "prompt": "\"Confisco\" is ___ great song.",
      "options": [
       "a",
       "an",
@@ -661,11 +661,11 @@ window.CONTEUDO.A1={
       "(nada)"
      ],
      "answer": 0,
-     "explain": "New começa com som de consoante: a new guitar."
+     "explain": "Great começa com som de consoante: a great song."
     },
     {
      "type": "mcq",
-     "prompt": "Look at ___ sun!",
+     "prompt": "Chorão was ___ singer of Charlie Brown Jr.",
      "options": [
       "the",
       "a",
@@ -673,7 +673,7 @@ window.CONTEUDO.A1={
       "(nada)"
      ],
      "answer": 0,
-     "explain": "Só existe um sol: the sun."
+     "explain": "O vocalista da banda era um só: the singer."
     },
     {
      "type": "mcq",
@@ -689,7 +689,7 @@ window.CONTEUDO.A1={
     },
     {
      "type": "fill",
-     "prompt": "It's ___ hour from here to the beach.",
+     "prompt": "It's ___ hour from São Paulo to Santos.",
      "hint": "artigo antes de som de vogal (o h de hour é mudo)",
      "answers": [
       "an"
@@ -698,7 +698,7 @@ window.CONTEUDO.A1={
     },
     {
      "type": "fill",
-     "prompt": "She is ___ teacher.",
+     "prompt": "Champignon was ___ bass player.",
      "hint": "artigo antes de profissão",
      "answers": [
       "a"
@@ -707,12 +707,12 @@ window.CONTEUDO.A1={
     },
     {
      "type": "fill",
-     "prompt": "I have a dog. ___ dog is very small.",
+     "prompt": "I have a ticket. ___ ticket is for the show.",
      "hint": "a coisa já foi mencionada",
      "answers": [
       "the"
      ],
-     "explain": "Depois de apresentar o dog, ele vira the dog."
+     "explain": "Depois de apresentar o ingresso, ele vira the ticket."
     },
     {
      "type": "fill",
@@ -730,8 +730,8 @@ window.CONTEUDO.A1={
     },
     {
      "type": "order",
-     "answer": "My sister is a nurse in Santos.",
-     "explain": "Profissão pede artigo: a nurse."
+     "answer": "My brother is a skater in Santos.",
+     "explain": "Dizer o que a pessoa é pede artigo: a skater."
     },
     {
      "type": "translate",
@@ -743,12 +743,13 @@ window.CONTEUDO.A1={
     },
     {
      "type": "translate",
-     "pt": "O skate está no carro.",
+     "pt": "O disco está no carro.",
      "answers": [
-      "The skateboard is in the car.",
-      "The board is in the car."
+      "The album is in the car.",
+      "The record is in the car.",
+      "The CD is in the car."
      ],
-     "explain": "Coisa específica: the skateboard, the car."
+     "explain": "Coisa específica: the album, the car."
     },
     {
      "type": "translate",
@@ -770,25 +771,25 @@ window.CONTEUDO.A1={
     },
     {
      "type": "fix",
-     "sentence": "My father is engineer.",
-     "answer": "My father is an engineer.",
-     "explain": "Profissão pede artigo, e engineer começa com vogal: an."
+     "sentence": "He is singer in a rock band.",
+     "answer": "He is a singer in a rock band.",
+     "explain": "Profissão pede artigo: a singer."
     },
     {
      "type": "fix",
-     "sentence": "I have a umbrella.",
-     "answer": "I have an umbrella.",
-     "explain": "Umbrella começa com som de vogal: an umbrella."
+     "sentence": "I have a old poster.",
+     "answer": "I have an old poster.",
+     "explain": "Old começa com som de vogal: an old poster."
     },
     {
      "type": "listen",
-     "text": "I have an old skateboard.",
+     "text": "I have an old album.",
      "explain": "Old começa com vogal: an old."
     },
     {
      "type": "listen",
-     "text": "The beach is beautiful today.",
-     "explain": "Praia específica: the beach."
+     "text": "The show is in Santos.",
+     "explain": "Um show específico: the show."
     },
     {
      "type": "listen",
@@ -803,16 +804,16 @@ window.CONTEUDO.A1={
    ],
    "pairs": [
     {
-     "en": "umbrella",
-     "pt": "guarda-chuva"
+     "en": "poster",
+     "pt": "pôster"
     },
     {
-     "en": "engineer",
-     "pt": "engenheiro"
+     "en": "ticket",
+     "pt": "ingresso"
     },
     {
-     "en": "nurse",
-     "pt": "enfermeira"
+     "en": "bass player",
+     "pt": "baixista"
     },
     {
      "en": "singer",
@@ -831,8 +832,8 @@ window.CONTEUDO.A1={
      "pt": "hora"
     },
     {
-     "en": "sun",
-     "pt": "sol"
+     "en": "guitar player",
+     "pt": "guitarrista"
     },
     {
      "en": "car",
@@ -850,12 +851,12 @@ window.CONTEUDO.A1={
      "fix": ""
     },
     {
-     "s": "I have a car.",
+     "s": "I have a ticket.",
      "ok": true,
      "fix": ""
     },
     {
-     "s": "The sun is hot today.",
+     "s": "The show is tonight.",
      "ok": true,
      "fix": ""
     },
@@ -875,24 +876,24 @@ window.CONTEUDO.A1={
      "fix": ""
     },
     {
-     "s": "I love surfing.",
+     "s": "I love music.",
      "ok": true,
      "fix": ""
     },
     {
-     "s": "He is a engineer.",
+     "s": "It is a old album.",
      "ok": false,
-     "fix": "He is an engineer."
+     "fix": "It is an old album."
     },
     {
-     "s": "She is teacher.",
+     "s": "She is singer.",
      "ok": false,
-     "fix": "She is a teacher."
+     "fix": "She is a singer."
     },
     {
-     "s": "I have an car.",
+     "s": "I have an poster.",
      "ok": false,
-     "fix": "I have a car."
+     "fix": "I have a poster."
     },
     {
      "s": "The music is life.",
@@ -905,9 +906,9 @@ window.CONTEUDO.A1={
      "fix": "It's an hour from here."
     },
     {
-     "s": "My mother is nurse.",
+     "s": "My brother is skater.",
      "ok": false,
-     "fix": "My mother is a nurse."
+     "fix": "My brother is a skater."
     },
     {
      "s": "I have idea.",
@@ -917,15 +918,15 @@ window.CONTEUDO.A1={
    ],
    "writing": [
     {
-     "task": "Diga em 3 a 5 frases a profissão de pessoas da sua vida. Lembre do a/an antes da profissão.",
+     "task": "Apresente a banda em 3 a 5 frases, dizendo o que cada um era. Lembre do a/an ou the.",
      "models": [
-      "My mother is a teacher. My father is an engineer. My friend Leo is a surfer. My brother is an artist. I am a developer."
+      "Charlie Brown Jr. was a rock band from Santos. Chorão was the singer. Champignon was a bass player. Pelado was a drummer. Marcão was a guitar player."
      ]
     },
     {
-     "task": "Descreva seu quarto ou sua mesa em 3 a 5 frases, usando a/an na primeira vez e the depois.",
+     "task": "Descreva sua coleção ou um objeto de fã em 3 a 5 frases, usando a/an na primeira vez e the depois.",
      "models": [
-      "I have a desk and a computer. The computer is old. I have an umbrella near the door. The umbrella is black. I have a guitar too, and the guitar is red."
+      "I have an album and a poster. The album is from 1997. The poster is on the wall. I have a T-shirt too. The T-shirt is black."
      ]
     }
    ]
