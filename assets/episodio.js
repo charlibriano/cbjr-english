@@ -18,40 +18,7 @@ let E={};            // estado da tela atual (não é gravado)
 let epSel=null;      // episódio escolhido na tela inicial
 let epTr=false;      // tradução ligada
 
-/* ---------- desenho: personagens e cenários ---------- */
-const EP_LOOK={
-  alexandre:{skin:'#a8693f',hair:'#1d1410',top:'#f2b705',style:'curly',beard:'short',extra:'phones'},
-  reed:{skin:'#e3b08d',hair:'#5a4632',top:'#24446b',style:'cap',extra:'badge'},
-  dana:{skin:'#f0c6a5',hair:'#a8452a',top:'#1f7a74',style:'bun'},
-  rosa:{skin:'#c58a5e',hair:'#2a1a1c',top:'#b8433a',style:'long'},
-  shadow:{skin:'#1b1f2c',hair:'#12151f',top:'#0d0f17',style:'hat',dark:true},
-  kevin:{skin:'#f3cfae',hair:'#d9a441',top:'#6b2f4f',style:'short',extra:'tie'},
-  mia:{skin:'#e7b18a',hair:'#3c2b5c',top:'#4c7a45',style:'bob'},
-  ben:{skin:'#dba685',hair:'#c9c5bd',top:'#4a4238',style:'hat',beard:'full'},
-  maya:{skin:'#7c4a2d',hair:'#1a1211',top:'#c23f6d',style:'afro'},
-  father:{skin:'#a06340',hair:'#8d8a86',top:'#3f5d7a',style:'short',beard:'short'}
-};
-function epBust(look,cls){
-  const c=EP_LOOK[look]||EP_LOOK.dana,h=c.hair;
-  let back='',front='';
-  if(c.style==='curly')front=[[38,40,13],[50,29,14],[66,26,14],[80,33,13],[86,46,10],[33,52,9]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="${h}"/>`).join('');
-  if(c.style==='afro')back=`<circle cx="60" cy="44" r="42" fill="${h}"/>`,front=`<path d="M34 50Q38 28 60 28T86 50Q74 38 60 39T34 50Z" fill="${h}"/>`;
-  if(c.style==='short')front=`<path d="M33 54Q29 22 60 21T87 54Q84 40 72 38T46 40Q36 42 33 54Z" fill="${h}"/>`;
-  if(c.style==='long')back=`<path d="M28 54Q28 17 60 17T92 54L97 112H23Z" fill="${h}"/>`,front=`<path d="M34 54Q36 30 66 29Q84 32 86 54Q72 47 64 36Q52 50 34 54Z" fill="${h}"/>`;
-  if(c.style==='bob')back=`<path d="M27 54Q27 17 60 17T93 54V84H27Z" fill="${h}"/>`,front=`<path d="M33 53Q34 29 60 28T87 53Q60 42 33 53Z" fill="${h}"/>`;
-  if(c.style==='bun')back=`<circle cx="60" cy="14" r="13" fill="${h}"/>`,front=`<path d="M33 54Q30 22 60 21T87 54Q78 34 60 35T33 54Z" fill="${h}"/>`;
-  if(c.style==='cap')front=`<path d="M33 45Q31 18 60 17T87 45Z" fill="#1a3252"/><path d="M29 45H91L96 51H26Z" fill="#10233b"/><circle cx="60" cy="32" r="5" fill="#f2b705"/>`;
-  if(c.style==='hat')front=`<path d="M37 40L42 13Q60 5 78 13L83 40Z" fill="${c.dark?'#0a0c13':'#3a2f25'}"/><path d="M39 32H81L83 40H37Z" fill="${c.dark?'#141826':'#f2b705'}"/><ellipse cx="60" cy="41" rx="42" ry="6" fill="${c.dark?'#0a0c13':'#2d241c'}"/>`;
-  const beard=c.beard==='full'?`<path d="M35 64Q37 98 60 99T85 64Q78 74 60 73T35 64Z" fill="${h}"/>`:c.beard==='short'?`<path d="M36 66Q40 92 60 93T84 66Q80 80 60 79T36 66Z" fill="${h}" opacity=".6"/>`:'';
-  const extra=c.extra==='phones'?'<path d="M39 104Q60 122 81 104" stroke="#111" stroke-width="7" fill="none"/><rect x="31" y="96" width="13" height="19" rx="5" fill="#222"/><rect x="76" y="96" width="13" height="19" rx="5" fill="#222"/>'
-    :c.extra==='badge'?'<path d="M82 122l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#f2b705"/>'
-    :c.extra==='tie'?'<path d="M55 108H65L68 140L60 150L52 140Z" fill="#f2b705"/>':'';
-  const face=c.dark?'<g class="ey"><rect x="46" y="54" width="8" height="2.5" fill="#f2b705"/><rect x="66" y="54" width="8" height="2.5" fill="#f2b705"/></g>'
-    :`<g class="ey"><ellipse cx="49" cy="57" rx="3.4" ry="4.2" fill="#17110d"/><ellipse cx="71" cy="57" rx="3.4" ry="4.2" fill="#17110d"/></g>
-      <path d="M43 49Q49 46 54 49M66 49Q71 46 77 49" stroke="${h}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M60 58Q64 67 58 68" stroke="#000" stroke-opacity=".28" stroke-width="2" fill="none"/>`;
-  return `<svg class="ep-who ${cls}" viewBox="0 0 120 150" aria-hidden="true"><path d="M8 152Q9 110 44 104H76Q111 110 112 152Z" fill="${c.top}"/><rect x="50" y="84" width="20" height="26" fill="${c.skin}"/><path d="M50 97Q60 104 70 97V101Q60 109 50 101Z" fill="#000" opacity=".18"/>${extra}
-    <g class="hd">${back}<ellipse cx="33" cy="60" rx="5" ry="8" fill="${c.skin}"/><ellipse cx="87" cy="60" rx="5" ry="8" fill="${c.skin}"/><path d="M34 50Q34 27 60 27T86 50V64Q84 94 60 95T34 64Z" fill="${c.skin}"/>${beard}${face}<ellipse class="mo" cx="60" cy="78" rx="8" ry="5.5" fill="${c.dark?'#f2b705':'#6b1f1b'}"/>${front}</g></svg>`;
-}
+/* ---------- cenários e palco (os personagens estão em personagens.js) ---------- */
 const epRep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const EP_SCENE={
   airport:()=>`<rect width="360" height="220" fill="#1c3550"/><rect y="24" width="360" height="118" fill="#e98b4e"/><circle cx="250" cy="110" r="30" fill="#ffd98a"/><g class="ep-bg-move"><path d="M60 84l80-10 34-26h12l-14 28 44 2q14 4 0 9l-150 8Z" fill="#f6efe2"/><path d="M112 82l-22 30h12l42-32Z" fill="#c9bda8"/></g><path d="M0 142H360V220H0Z" fill="#13263b"/>${epRep(5,i=>`<rect x="${i*90-4}" y="24" width="8" height="118" fill="#1c3550"/>`)}<rect x="0" y="158" width="360" height="7" fill="#f2b705"/>`,
@@ -63,10 +30,11 @@ const EP_SCENE={
   stage:()=>`<rect width="360" height="220" fill="#1a0f2b"/><g class="ep-bg-move"><path d="M60 0L10 200H150Z" fill="#e0467c" opacity=".5"/><path d="M180 0L110 210H250Z" fill="#f2b705" opacity=".55"/><path d="M300 0L220 200H350Z" fill="#3d8fe0" opacity=".5"/></g><rect width="360" height="12" fill="#08040f"/>${[60,120,180,240,300].map(x=>`<circle cx="${x}" cy="13" r="8" fill="#ffe9a8"/>`).join('')}<rect x="8" y="96" width="50" height="80" fill="#08040f"/><rect x="302" y="96" width="50" height="80" fill="#08040f"/>${[33,327].map(x=>`<circle cx="${x}" cy="116" r="12" fill="#2b2140"/><circle cx="${x}" cy="150" r="18" fill="#2b2140"/>`).join('')}<rect y="176" width="360" height="44" fill="#08040f"/>${epRep(16,i=>`<circle cx="${i*24+6}" cy="${206+(i%3)*4}" r="13" fill="#000"/>`)}`
 };
 function epCast(ep,w){return w==='a'?{name:'Alexandre',look:'alexandre'}:ep.cast[w];}
-function epStage(ep,w,talker){
+// mood = expressão de quem está em destaque: n normal, h contente, w preocupado, a bravo, s surpreso
+function epStage(ep,w,talker,mood){
   const o=w||'o',r=epCast(ep,o);
   return `<div class="ep-stage"><svg class="bg" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(EP_SCENE[ep.scene]||EP_SCENE.airport)()}</svg>
-    ${epBust('alexandre','l '+(talker&&talker!=='a'?'quiet':''))}${epBust(r.look,'r '+(talker==='a'?'quiet':''))}
+    ${chrDraw('alexandre','l '+(talker&&talker!=='a'?'quiet':''),false,talker==='a'?mood:'n')}${chrDraw(r.look,'r '+(talker==='a'?'quiet':''),true,talker&&talker!=='a'?mood:'n')}
     ${talker?(talker==='a'?'<span class="ep-name l">Alexandre</span>':`<span class="ep-name r">${esc(r.name)}</span>`):''}</div>`;
 }
 
@@ -209,14 +177,14 @@ function epVListen(c){
     <div class="ep-end"><button class="btn" data-act="epAdvance">Ouvir a cena</button></div></div>`;
   if(c.i===1){
     const k=E.bl||0,l=L[k];E.talker=l.w;
-    return `<div class="epv">${epBar(c)}${epStage(ep,epOther(L,k),l.w).replace('ep-stage','ep-stage big')}
+    return `<div class="epv">${epBar(c)}${epStage(ep,epOther(L,k),l.w,l.m).replace('ep-stage','ep-stage big')}
       <div class="ep-say"><div class="muted small">Só ouça, sem legenda. Tente descobrir:</div><p><strong>${esc(ep.quiz[0].q)}</strong></p></div>
       <div class="ep-dots">${L.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>
       <div class="ep-end">${E.blEnd?'<button class="btn" data-act="epAdvance">Responder</button><button class="btn link" data-act="epBlindAgain">Ouvir a cena de novo</button>':'<button class="btn ghost" data-act="epAdvance">Já entendi</button>'}</div></div>`;
   }
   if(c.i>=EP_L0){
     const at=c.i-EP_L0,l=L[at],o=epOther(L,at);E.talker=l.w;
-    return `<div class="epv">${epBar(c)}${epStage(ep,o,l.w).replace('ep-stage','ep-stage big')}
+    return `<div class="epv">${epBar(c)}${epStage(ep,o,l.w,l.m).replace('ep-stage','ep-stage big')}
       <div class="ep-say"><p class="ep-en" lang="en">${epWords(l.en)}</p>${epTr?`<p class="muted">${esc(l.pt)}</p>`:'<p class="muted small">Agora com legenda. Fale junto com a voz.</p>'}</div>
       <div class="ep-tools"><button data-act="epHear">Ouvir de novo</button><button data-act="epSlow">Devagar</button><button class="${epTr?'on':''}" data-act="epTrad" aria-pressed="${epTr}">Tradução</button></div>
       <div class="ep-end"><button class="btn" data-act="epAdvance">${at===L.length-1?'Entendi a cena':'Próxima fala'}</button></div></div>`;
@@ -302,7 +270,7 @@ function epVSpeak(c){
       <p class="ep-hear" id="ephear" role="status">${esc(E.msg||(write?'':'Toque e fale'))}</p>`;
     end=`${write?'<button class="btn" data-act="epWriteOk">Verificar</button>':''}<div class="ep-tools" style="justify-content:center"><button data-act="epHint">Ver a frase</button>${EP_REC?`<button data-act="epWrite">${write?'Usar o microfone':'Escrever'}</button>`:''}</div>`;
   }
-  return `<div class="epv">${epBar(c)}${epStage(p.ep,it.w||'o',E.talker)}
+  return `<div class="epv">${epBar(c)}${epStage(p.ep,it.w||'o',E.talker,r?(r.pass?'h':'w'):'n')}
     ${them?`<div class="ep-say" style="grid-template-columns:1fr auto;align-items:center"><p lang="en"><strong>${esc(it.them)}</strong></p><button class="say" style="min-height:44px" data-act="epThem">ouvir</button></div>`:''}
     <div class="ep-mid">${mid}</div><div class="ep-end">${end}</div></div>`;
 }

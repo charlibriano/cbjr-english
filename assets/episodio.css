@@ -39,14 +39,21 @@ body.ep-on .foot{display:none}
 .ep-stage{position:relative;overflow:hidden;background:#111;isolation:isolate}
 .epv>.ep-stage{height:clamp(170px,31vh,260px);flex:none}
 .ep-stage>svg.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ep-who{position:absolute;bottom:-4px;height:84%;width:auto;transition:transform .3s ease-out,filter .3s;transform-origin:50% 100%}
-.ep-who.l{left:5%}.ep-who.r{right:5%}
-.ep-who.quiet{filter:brightness(.55);transform:scale(.93)}
-.ep-who .mo{transform-box:fill-box;transform-origin:center;transform:scaleY(.25)}
+.ep-who{position:absolute;bottom:-4px;height:94%;width:auto;transition:transform .3s ease-out,filter .3s;transform-origin:50% 100%}
+.ep-who.l{left:1%}.ep-who.r{right:1%}
+.ep-who.quiet{filter:brightness(.6);transform:scale(.93)}
+.ep-who .m1,.ep-who .m2{opacity:0}
+.chr-sh{filter:brightness(.2) saturate(.7)}
 .ep-who .ey{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
-.ep-who.talk .mo{animation:eptalk .26s ease-in-out infinite alternate}
+.ep-who.talk .m0{animation:epm0 .54s steps(1) infinite}
+.ep-who.talk .m1{animation:epm1 .54s steps(1) infinite}
+.ep-who.talk .m2{animation:epm2 .54s steps(1) infinite}
+.ep-who .hd{transform-box:view-box;transform-origin:50% 62%;animation:epidle 3.6s ease-in-out infinite alternate}
+@keyframes epidle{from{transform:none}to{transform:translateY(1.6px)}}
 .ep-who.talk .hd{animation:epnod .7s ease-in-out infinite alternate}
-@keyframes eptalk{from{transform:scaleY(.25)}to{transform:scaleY(1.15)}}
+@keyframes epm0{0%{opacity:0}78%{opacity:1}}
+@keyframes epm1{0%{opacity:1}26%{opacity:0}56%{opacity:1}78%{opacity:0}}
+@keyframes epm2{0%{opacity:0}26%{opacity:1}56%{opacity:0}}
 @keyframes epnod{from{transform:none}to{transform:translateY(2px) rotate(-1.2deg)}}
 .ep-name{position:absolute;bottom:8px;padding:2px 9px;background:rgba(0,0,0,.78);font-size:.8rem;font-weight:700}
 .ep-name.l{left:8px;color:var(--gold)}.ep-name.r{right:8px}
@@ -54,7 +61,7 @@ body.ep-on .foot{display:none}
 @keyframes epdrift{from{transform:translateX(-6px)}to{transform:translateX(8px)}}
 /* na cena de ouvir, o palco ocupa a sobra da tela */
 .epv>.ep-stage.big{flex:1 1 200px;height:auto;min-height:150px;max-height:430px}
-.ep-stage.big .ep-who{height:min(84%,225px)}
+.ep-stage.big .ep-who{height:min(80%,232px)}
 /* fala */
 .ep-say{background:var(--page);border:1px solid var(--line);padding:14px 16px;display:grid;gap:6px;animation:fadeup .25s ease-out}
 .ep-en{font-size:1.35rem;line-height:1.35;font-weight:700}
