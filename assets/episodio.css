@@ -58,6 +58,9 @@ body.ep-on .foot{display:none}
 .ep-name{position:absolute;bottom:8px;padding:2px 9px;background:rgba(0,0,0,.78);font-size:.8rem;font-weight:700}
 .ep-name.l{left:8px;color:var(--gold)}.ep-name.r{right:8px}
 .ep-bg-move{animation:epdrift 14s ease-in-out infinite alternate}
+/* o avião sobe devagar; o balanço é pequeno para não distrair da fala */
+.ep-fly{animation:epfly 16s ease-in-out infinite alternate}
+@keyframes epfly{from{transform:translate(-12px,3px)}to{transform:translate(12px,-3px)}}
 @keyframes epdrift{from{transform:translateX(-6px)}to{transform:translateX(8px)}}
 /* na cena de ouvir, o palco ocupa a sobra da tela */
 .epv>.ep-stage.big{flex:1 1 200px;height:auto;min-height:150px;max-height:430px}
@@ -115,6 +118,6 @@ body.ep-on .foot{display:none}
   .epv>.ep-stage{height:124px}.ep-body .rc{font-size:.88rem}.ep-body .btn{padding:9px}
 }
 @media (prefers-reduced-motion:reduce){
-  .ep-who *,.ep-who,.ep-bg-move,.ep-mic.rec,.ep-big.talk,.ep-say{animation:none!important;transition:none}
+  .ep-who *,.ep-who,.ep-bg-move,.ep-fly,.ep-mic.rec,.ep-big.talk,.ep-say{animation:none!important;transition:none}
   .ep-hook span{animation:none;opacity:1}
 }
