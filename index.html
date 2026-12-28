@@ -304,7 +304,10 @@ input[type=text]:focus,textarea:focus{border-color:var(--btn);outline:none}
   .bar{grid-template-columns:90px 1fr 40px}
 }
 </style>
+<link rel="stylesheet" href="assets/episodio.css">
 <script src="assets/radio.js"></script>
+<script src="conteudo/episodios.js"></script>
+<script src="assets/episodio.js"></script>
 <script type="module">
 /* Login Google e progresso na nuvem, no mesmo projeto Firebase do Quiz CBJR V2
    (a mesma conta serve para os dois). Cada jogador tem um documento próprio em
@@ -569,7 +572,7 @@ function countUp(el){
 }
 let lastBar=0,pendingCelebrate=false;
 function afterRender(){
-  if(view==='home'&&homeScroll){const c=document.getElementById('curnode');if(c){homeScroll=false;setTimeout(()=>{try{c.scrollIntoView({block:'center'});}catch(e){}},60);}}
+  if(view==='map'&&homeScroll){const c=document.getElementById('curnode');if(c){homeScroll=false;setTimeout(()=>{try{c.scrollIntoView({block:'center'});}catch(e){}},60);}}
   // Barras com data-w crescem do valor anterior até o novo.
   const bars=app.querySelectorAll('[data-w]');
   if(bars.length)requestAnimationFrame(()=>requestAnimationFrame(()=>bars.forEach(el=>{el.style.width=el.dataset.w+'%';})));
@@ -580,7 +583,7 @@ function afterRender(){
 
 /* ---------- estado e gravação ---------- */
 const KEY='caderno-ingles-v1';
-function fresh(){return {v:1,updatedAt:0,level:null,placement:null,streak:0,lastDone:null,history:[],review:[],topicIdx:{},skills:{grammar:[],vocab:[],listening:[],writing:[]},session:null,levelUpReady:false,xp:0,sound:true,stars:{},champion:false,recent:{},accepted:{}};}
+function fresh(){return {v:1,updatedAt:0,level:null,placement:null,streak:0,lastDone:null,history:[],review:[],topicIdx:{},skills:{grammar:[],vocab:[],listening:[],writing:[]},session:null,levelUpReady:false,xp:0,sound:true,stars:{},champion:false,recent:{},accepted:{},ep:epFresh()};}
 let S=fresh();
 let syncLabel='Progresso salvo neste aparelho. Entre com o Google para salvar na sua conta e jogar em qualquer aparelho.';
 function loadLocal(){try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(fresh(),JSON.parse(r));}catch(e){}}
@@ -730,7 +733,7 @@ function cloudInit(){
   renderAccount();
   window.CBJRCloud.onUser(u=>{
     cloudUser=u||null;cloudState=u?'sync':'off';renderAccount();
-    if(view==='home'||view==='welcome'||(view==='lesson'&&S.session&&S.session.phase==='summary'))render();
+    if(view==='home'||view==='map'||view==='welcome'||(view==='lesson'&&S.session&&S.session.phase==='summary'))render();
     if(u)cloudPull();
   });
 }
@@ -744,8 +747,9 @@ let X={};        // estado do exercício na tela
 let failMsg='',failRetry=null;
 
 function render(){
-  const V={welcome:vWelcome,place:vPlace,placeResult:vPlaceResult,home:vHome,loading:vLoading,lesson:vLesson,fail:vFail};
-  app.innerHTML=(V[view]||vHome)();
+  const V={welcome:vWelcome,place:vPlace,placeResult:vPlaceResult,home:vEpHome,map:vHome,ep:vEp,loading:vLoading,lesson:vLesson,fail:vFail};
+  app.innerHTML=(V[view]||vEpHome)();
+  document.body.classList.toggle('ep-on',view==='home'||view==='ep');
   const f=app.querySelector('[data-autofocus]');if(f)f.focus({preventScroll:true});
   renderFoot();
   afterRender();
@@ -756,9 +760,10 @@ function renderFoot(){document.getElementById('foot').textContent=syncLabel;}
 function vWelcome(){
   return `<div class="page stack art art-top" style="--art:url('assets/arte/galera.jpg')">
     <h1>Aprenda inglês no ritmo do 013</h1>
-    <p>Primeiro um teste curto, de até 12 questões, para descobrir o seu nível. Depois, um mapa de fases do seu nível: cada fase tem uma dica rápida em português, exercícios de produção (você escreve, não só clica), ditado com áudio, minijogos e um texto curto no final.</p>
+    <p>Um episódio por dia: você ouve a cena, responde falando e joga com as frases. Além disso, um teste de até 12 questões descobre o seu nível e abre um mapa de fases do seu nível: cada fase tem uma dica rápida em português, exercícios de produção (você escreve, não só clica), ditado com áudio, minijogos e um texto curto no final.</p>
     <p>O que você errar volta nos dias seguintes, em intervalos cada vez maiores, até fixar. A próxima fase só abre quando você acerta pelo menos 70% da atual.</p>
-    <div class="row"><button class="btn" data-act="startPlacement">Fazer o teste de nível</button>
+    <div class="row"><button class="btn" data-act="epFirst">Começar o episódio 1</button>
+    <button class="btn ghost" data-act="startPlacement">Fazer o teste de nível</button>
     ${window.CBJRCloud&&!cloudUser?'<button class="btn ghost" data-act="login">Já jogo: entrar com Google</button>':''}</div>
   </div>`;
 }
@@ -887,7 +892,7 @@ function vPop(m){
 function vHome(){
   if(!S.level){view='welcome';return vWelcome();}
   if(bankLevel!==S.level){
-    ensureBank().then(()=>{if(view==='home')render();});
+    ensureBank().then(()=>{if(view==='map')render();});
     return `<div class="page"><div class="spinner" role="status" aria-label="Carregando"></div><p class="muted">Carregando o mundo ${esc(S.level)}…</p></div>`;
   }
   const m=mapState(),today=ymd(),doneToday=S.lastDone===today,s=S.session,streak=currentStreak();
@@ -907,6 +912,7 @@ function vHome(){
   const bars=['grammar','vocab','listening','writing'].map(k=>{const v=avg(S.skills[k]);return `<div class="bar"><span>${SKILL_NAME[k]}</span><span class="track"><i style="width:0;transition:width .8s ease-out" data-w="${v==null?0:v}"></i></span><span>${v==null?'–':v+'%'}</span></div>`;}).join('');
   const totalStars=Object.keys(m.st).reduce((a,k)=>a+(m.st[k]||0),0);
   return `
+  <button class="btn link" data-act="goMain" style="color:var(--gold)">← Episódio do dia</button>
   ${(()=>{const r=rankOf(S.xp);return `<div class="player">
     <div class="lv">Nv ${r.lvl}</div>
     <div><div class="title">${esc(rankTitle(r.lvl))}. ${r.into} de ${r.need} XP para o nível ${r.lvl+1}</div><div class="track"><i style="width:0;transition:width .8s ease-out" data-w="${r.into/r.need*100}"></i></div></div>
@@ -1003,7 +1009,7 @@ function vFail(){
 function resetX(){stopTick();X={sel:null,input:'',pool:null,order:[],checked:false,ok:null,fb:'',better:'',busy:false,enter:true,picked:-1};}
 function vLesson(){
   const s=S.session;
-  if(!s){view='home';return vHome();}
+  if(!s){view='map';return vHome();}
   if(s.phase==='intro')return vIntro(s);
   if(s.phase==='ex')return vExercise(s);
   if(s.phase==='lightning')return vLightning(s);
@@ -1409,7 +1415,7 @@ const ACT={
   lgStart,
   lgAns:a=>lgAnswer(a==='1'),
   lgDone:afterLightning,
-  goHome:()=>{stopTick();X.lg=null;mapSel=null;homeScroll=true;view=S.level?'home':'welcome';render();window.scrollTo(0,0);},
+  goHome:()=>{const back=view==='lesson'||view==='fail';stopTick();X.lg=null;mapSel=null;homeScroll=true;view=S.level?(back?'map':'home'):'welcome';render();window.scrollTo(0,0);},
   newLesson,
   override,
   login:cloudLogin,
@@ -1434,7 +1440,8 @@ const ACT={
   sendWriting:()=>sendWriting(),
   skipWriting:()=>{S.session.phase='summary';finishSession();touch();save();render();},
   toSummary:()=>{finishSession();touch();save();render();window.scrollTo(0,0);},
-  closeSession:()=>{mapSel=null;homeScroll=true;S.session=null;touch();save();view='home';render();window.scrollTo(0,0);}
+  closeSession:()=>{mapSel=null;homeScroll=true;S.session=null;touch();save();view='map';render();window.scrollTo(0,0);},
+  ...EP_ACT
 };
 app.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
