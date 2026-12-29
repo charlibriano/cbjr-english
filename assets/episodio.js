@@ -19,6 +19,8 @@ const EP_BOX=[1,3,7,14,30];
 function epFresh(){return {v:EP_SEASON,days:[],done:{},ph:{},cur:null};}
 let E={};            // estado da tela atual (não é gravado)
 let epSel=null;      // episódio escolhido na tela inicial
+let epSea=null;     // temporada mostrada na tela inicial
+const EP_PER=7;     // episódios por temporada
 let epTr=false;      // tradução ligada
 
 /* ---------- cenários e palco (os personagens estão em personagens.js) ---------- */
@@ -87,7 +89,47 @@ const EP_SCENE={
     ${[[22,1],[292,1],[104,0],[232,0]].map(a=>{const w=a[1]?48:26,h=a[1]?62:30,y=a[1]?72:98;return `<rect x="${a[0]}" y="${y}" width="${w}" height="${h}" rx="3" fill="#15101d" stroke="#07050b" stroke-width="1.800"/><rect x="${a[0]+3}" y="${y+3}" width="${w-6}" height="7" rx="1" fill="#f2b705"/>${a[1]?[[13,27],[35,27],[13,48],[35,48]].map(c=>`<circle cx="${a[0]+c[0]}" cy="${y+c[1]}" r="9" fill="#2c2338" stroke="#4b3f5e" stroke-width="1.500"/><circle cx="${a[0]+c[0]}" cy="${y+c[1]}" r="3" fill="#0e0a14"/>`).join(''):`<circle cx="${a[0]+13}" cy="${y+20}" r="7.500" fill="#2c2338" stroke="#4b3f5e" stroke-width="1.500"/>`}`;}).join('')}
     <g stroke="#0e0a14" stroke-width="1.500"><path d="M148 82v46M212 82v46" stroke="#a9a3ba" stroke-width="1.800"/><ellipse cx="148" cy="82" rx="15" ry="3" fill="#f2c84a"/><ellipse cx="212" cy="82" rx="15" ry="3" fill="#f2c84a"/><path d="M155 90h22v14h-22ZM183 90h22v14h-22Z" fill="#b3273d"/><ellipse cx="166" cy="90" rx="11" ry="3.500" fill="#f7efe2"/><ellipse cx="194" cy="90" rx="11" ry="3.500" fill="#f7efe2"/><circle cx="180" cy="114" r="18" fill="#b3273d"/><circle cx="180" cy="114" r="14.500" fill="#f7efe2"/><path d="M142 108h16v12h-16ZM202 106h18v18h-18Z" fill="#b3273d"/><ellipse cx="150" cy="108" rx="8" ry="2.800" fill="#f7efe2"/><ellipse cx="211" cy="106" rx="9" ry="3" fill="#f7efe2"/></g><path d="M183 104l-9 12h6l-3 9 10-13h-6l4-8Z" fill="#f2b705" stroke="#0e0a14" stroke-width="1"/>
     <path d="M0 130H360V152H0Z" fill="#2a1c3b"/><path d="M0 130H360V133H0Z" fill="#6d4b8c"/><path d="M0 152H360V220H0Z" fill="#08050d"/>${epRep(8,i=>`<path d="M${24+i*46} 150v5h14v-5q-7-5-14 0Z" fill="#17121f"/>`)}
-    ${epRep(17,i=>`<path d="M${i*23-8} 222c0-22 6-24 7-32c-4-5-3-17 7-17s11 12 7 17c1 8 8 10 8 32Z" transform="translate(0 ${(i*7)%11})" fill="#120b1c" stroke="#3b2555" stroke-width="1"/>`)}`
+    ${epRep(17,i=>`<path d="M${i*23-8} 222c0-22 6-24 7-32c-4-5-3-17 7-17s11 12 7 17c1 8 8 10 8 32Z" transform="translate(0 ${(i*7)%11})" fill="#120b1c" stroke="#3b2555" stroke-width="1"/>`)}`,
+  santos:()=>`${epSky('epbg8',['#4f9fc9','#9ccfe0','#e9efd8'])}<rect width="360" height="104" fill="url(#epbg8)"/>${epSun(232,40,9)}<g class="ep-bg-move">${epCloud(104,24,.9,'#dcecf2','#ffffff')}${epCloud(20,44,.8,'#dcecf2','#ffffff')}${epCloud(290,30,.9,'#dcecf2','#ffffff')}</g>
+    <path d="M0 96C30 74 60 70 92 82C120 66 150 72 176 88C200 80 214 84 232 94L240 104H0Z" fill="#5c9a7b"/><path d="M0 100C40 86 80 90 120 98L150 104H0Z" fill="#41785f"/>
+    <path d="M0 102H360V134H0Z" fill="#2c8fa6"/>${epRep(3,i=>`<path d="M${i*24-10} ${111+i*8}${epRep(10,()=>'q18-5 38 0')}" stroke="#a9dde2" stroke-width="1.800" fill="none"/>`)}
+    <g class="ep-fly"><g transform="translate(150 78)" stroke="#1a1216" stroke-width="1.200" stroke-linejoin="round"><path d="M0 18H84L76 29H10Z" fill="#a8322b"/><path d="M2 21H82" stroke="#e8685c" stroke-width="2"/><path d="M60 18V5H76V18Z" fill="#f4efe4"/><path d="M66 5V-2H72V5Z" fill="#f2b705"/>${[[8,'#3f7db5'],[20,'#e0a02c'],[32,'#4c9a62'],[44,'#c9573f']].map(b=>`<rect x="${b[0]}" y="10" width="11" height="8" fill="${b[1]}"/>`).join('')}<rect x="14" y="3" width="11" height="7" fill="#e8e2d4"/><rect x="26" y="3" width="11" height="7" fill="#8a4f98"/></g></g>
+    <path d="M0 132H360V152H0Z" fill="#ecd3a0"/>${[34,326].map((x,k)=>`<path d="M${x-3} 150C${x-6} 112 ${x+2} 80 ${x+(k?-6:6)} 52" stroke="#1a1216" stroke-width="9" fill="none"/><path d="M${x-3} 150C${x-6} 112 ${x+2} 80 ${x+(k?-6:6)} 52" stroke="#8a5a34" stroke-width="6" fill="none"/>${[-40,-26,-8,12,28,42].map(d=>`<path d="M${x+(k?-6:6)} 52Q${x+(k?-6:6)+d*.6} ${32+Math.abs(d)*.15} ${x+(k?-6:6)+d} ${50+Math.abs(d)*.5}Q${x+(k?-6:6)+d*.45} ${44+Math.abs(d)*.2} ${x+(k?-6:6)} 52Z" fill="${d%4?'#3f8a50':'#2d6b3d'}" stroke="#1a1216" stroke-width="1.200"/>`).join('')}`).join('')}
+    <path d="M0 150H360V220H0Z" fill="#d9d4c7"/><path d="M0 150H360V153H0Z" fill="#8f897b"/>${epRep(7,i=>`<path d="M${i*60-20} 176q15-14 30 0t30 0v10q-15 14-30 0t-30 0Z" fill="#3a3a40"/>`)}`,
+  shop:()=>`${epLampDef}${epSky('epbg9',['#3a2350','#5a3473'])}<rect width="360" height="150" fill="url(#epbg9)"/>
+    ${epRep(4,i=>{const x=[16,64,252,300][i];return `<rect x="${x}" y="28" width="42" height="42" fill="${['#c9573f','#2f7f86','#e0a02c','#7fa85a'][i]}" stroke="#1a1216" stroke-width="1.800"/><circle cx="${x+21}" cy="49" r="13" fill="#17131c"/><circle cx="${x+21}" cy="49" r="4.500" fill="${['#f2d9a0','#e8685c','#2f5f8f','#f2b705'][i]}"/>`;})}
+    <rect x="116" y="14" width="128" height="26" rx="4" fill="#17101f" stroke="#1a1216" stroke-width="1.500"/><rect x="119" y="17" width="122" height="20" rx="3" fill="none" stroke="#ff7aa8" stroke-width="1.400"/><text x="180" y="32" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#ffd9e6">Record shop</text>
+    <g transform="translate(180 74)"><circle r="30" fill="#0f0c14" stroke="#1a1216" stroke-width="1.500"/>${[26,22,18,14].map(r=>`<circle r="${r}" fill="none" stroke="#332b40" stroke-width="1.100"/>`).join('')}<path d="M-22-14A26 26 0 0 1-6-25M22 14A26 26 0 0 1 6 25" stroke="#8a7fa0" stroke-width="2" fill="none" stroke-linecap="round"/><circle r="10" fill="#f2b705"/><circle r="2" fill="#0f0c14"/><path d="M34-28L38-22L16 4" stroke="#1a1216" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M34-28L38-22L16 4" stroke="#d7dce4" stroke-width="2.800" fill="none" stroke-linejoin="round"/></g>
+    ${epLamp(104,24,'#d1543f')}${epLamp(256,24,'#d1543f')}
+    <path d="M0 112H360V126H0Z" fill="#a8703f"/><path d="M0 112H360V115H0Z" fill="#d79a60"/>${epRep(40,i=>`<rect x="${i*9.2}" y="${100+(i*5)%4}" width="7" height="14" fill="${['#c9573f','#f0e3c8','#2f7f86','#e0a02c','#5c4a8f','#7fa85a'][(i*5)%6]}" stroke="#1a1216" stroke-width=".7"/>`)}
+    <path d="M0 126H360V220H0Z" fill="#5f3a22"/>${epRep(6,i=>`<rect x="${i*62-6}" y="134" width="54" height="70" rx="2" fill="#754a2c" stroke="#3a2114" stroke-width="1.500"/>`)}`,
+  studio:()=>`${epSky('epbg10',['#1d2c3f','#2f4a63'])}<rect width="360" height="150" fill="url(#epbg10)"/>${epRep(3,r=>epRep(13,i=>`<path d="M${i*28+2} ${r*30+4}h24v24h-24Z" fill="${(i+r)%2?'#263a50':'#2c435c'}"/><path d="M${i*28+2} ${r*30+4}l12 12 12-12M${i*28+14} ${r*30+16}v12" stroke="#1b2a3b" stroke-width="1.200" fill="none"/>`))}
+    <rect x="104" y="22" width="152" height="68" rx="3" fill="#12100f" stroke="#1a1216" stroke-width="2"/><rect x="108" y="26" width="144" height="60" fill="#6b4630"/><path d="M108 26H252V86H108Z" fill="#ffcf7a" opacity=".16"/>${epRep(8,i=>`<path d="M${112+i*19} 26v60" stroke="#573722" stroke-width="1.500"/>`)}
+    <g stroke="#1a1216" stroke-width="1.400"><path d="M180 86V60" stroke="#c4c9d2" stroke-width="2.200"/><rect x="172" y="38" width="16" height="24" rx="8" fill="#aeb6c2"/><path d="M172 48h16" /><path d="M168 46v8a12 12 0 0 0 24 0v-8" fill="none" stroke="#59626e" stroke-width="2"/></g><path d="M175 42v5M179 41v6M183 41v6" stroke="#6f7986" stroke-width="1.200"/><circle cx="196" cy="50" r="11" fill="#17131c" opacity=".55" stroke="#1a1216" stroke-width="1.500"/>
+    <g transform="translate(222 40) rotate(12)" stroke="#1a1216" stroke-width="1.300"><path d="M0 22C-6 24-7 36 0 40C5 44 14 43 16 37C19 30 13 25 11 20C8 17 4 18 0 22Z" fill="#d1543f"/><path d="M6 24L3-12h4l3 34Z" fill="#c99a62"/><rect x="1" y="-18" width="8" height="8" rx="2" fill="#3a2114"/></g>
+    <g><rect x="122" y="6" width="40" height="13" rx="3" fill="#d6342a" stroke="#1a1216" stroke-width="1.500"/><text x="142" y="15.500" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" font-weight="700" fill="#fff">On air</text></g>
+    ${[60,276].map(x=>`<rect x="${x}" y="62" width="26" height="42" rx="2" fill="#17141a" stroke="#0a090c" stroke-width="1.500"/><circle cx="${x+13}" cy="74" r="5" fill="#8b93a0"/><circle cx="${x+13}" cy="91" r="9" fill="#f2b705"/><circle cx="${x+13}" cy="91" r="4" fill="#17141a"/>`).join('')}
+    <path d="M30 104H330L352 134H8Z" fill="#39414d" stroke="#1a1216" stroke-width="1.800" stroke-linejoin="round"/>${epRep(22,i=>`<path d="M${50+i*12} 110v16" stroke="#1c2129" stroke-width="2"/><rect x="${47.5+i*12}" y="${112+(i*7)%10}" width="5" height="4" rx="1" fill="${i%5===0?'#f2b705':'#d7dce4'}"/><circle cx="${50+i*12}" cy="107.500" r="1.200" fill="${['#5fd08a','#ffcf5a','#ff6a5a'][i%3]}"/>`)}<path d="M0 134H360V220H0Z" fill="#191d24"/><path d="M0 134H360V138H0Z" fill="#754a2c"/>`,
+  bar:()=>`${epLampDef}<rect width="360" height="150" fill="#3f2a22"/>${epRep(11,r=>epRep(14,i=>`<rect x="${i*28-(r%2?14:0)}" y="${r*13}" width="26" height="11" fill="${['#4d3329','#56392d','#472f26'][(i*2+r)%3]}"/>`))}
+    <path d="M100 36H260V104H100Z" fill="#1a1012"/>${epRep(9,i=>`<path d="M${100+i*18} 36q9 34 0 68h12q8-34 0-68Z" fill="#8f2430"/><path d="M${102+i*18} 38q7 32 0 64" stroke="#c94a50" stroke-width="1.500" fill="none"/>`)}<path d="M96 30H264V40H96Z" fill="#5a1520"/>
+    <path d="M150 20L118 104H242L210 20Z" fill="#ffe08a" opacity=".22"/><rect x="142" y="12" width="76" height="10" rx="2" fill="#17131c"/>${[152,172,190,208].map((x,i)=>`<circle cx="${x}" cy="22" r="4.500" fill="${['#ff8f6a','#ffe9a8','#ffe9a8','#ff8f6a'][i]}"/>`).join('')}
+    <g stroke="#1a1216" stroke-width="1.300"><path d="M180 104V64" stroke="#c4c9d2" stroke-width="2"/><path d="M172 104h16" stroke="#c4c9d2" stroke-width="3"/><path d="M175 54h10l-2 12h-6Z" fill="#3c434e"/><circle cx="180" cy="53" r="6" fill="#aeb6c2"/><path d="M196 92h26v14h-26Z" fill="#17131c"/><circle cx="209" cy="99" r="5" fill="#3b3248"/><g transform="translate(140 74) rotate(-10)"><path d="M0 14C-6 16-7 28 0 32C5 35 14 34 16 29C18 23 13 18 11 13C8 10 4 10 0 14Z" fill="#e0a02c"/><path d="M6 16L4-14h3l3 30Z" fill="#8a5a34"/><rect x="2" y="-19" width="7" height="7" rx="1.500" fill="#2a1a12"/></g></g>
+    ${epLamp(72,34,'#2f7f56')}${epLamp(288,34,'#2f7f56')}
+    <g><rect x="14" y="50" width="62" height="32" rx="4" fill="#140d12" stroke="#1a1216"/><path d="M22 58h10l-5 8v8M22 58l5 8M24 75h7" stroke="#ff7aa8" stroke-width="2" fill="none" stroke-linecap="round"/><text x="40" y="72" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#8fe0ff">Bar</text></g>
+    <rect x="286" y="52" width="62" height="5" fill="#8a5a34" stroke="#1a1216"/>${epRep(5,i=>`<path d="M${290+i*12} 52V38l2-4v-6h4v6l2 4v14Z" fill="${['#3f7a48','#b8622c','#8f2430','#c9a13f','#2f6f86'][i]}" stroke="#1a1216" stroke-width="1"/>`)}<rect x="286" y="82" width="62" height="5" fill="#8a5a34" stroke="#1a1216"/>
+    <path d="M86 104H274L284 118H76Z" fill="#8a5a34"/><path d="M76 118H284V128H76Z" fill="#5f3a22"/><path d="M0 128H360V220H0Z" fill="#2a1a14"/><path d="M0 128H360V131H0Z" fill="#6b4630"/>${epRep(8,i=>`<path d="M${i*52-10} 131L${i*66-60} 220" stroke="#1d110d" stroke-width="2"/>`)}`,
+  tv:()=>`<radialGradient id="epcand"><stop offset="0" stop-color="#ffdf96" stop-opacity=".9"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient>${epSky('epbg12',['#241038','#4a1f4f','#7a3350'])}<rect width="360" height="150" fill="url(#epbg12)"/>
+    ${epRep(10,i=>`<path d="M${i*40-10} 0q14 60 0 126h26q12-64 0-126Z" fill="#5a1c3c"/><path d="M${i*40-4} 0q12 60 0 126" stroke="#8f3a5c" stroke-width="1.600" fill="none"/>`)}
+    <path d="M180 128C112 128 98 60 118 14H242C262 60 248 128 180 128Z" fill="#1c0f2a" stroke="#f2b705" stroke-width="2.500"/><g class="ep-bg-move"><path d="M160 14L130 124H190Z" fill="#ffe08a" opacity=".16"/><path d="M204 14L176 124H236Z" fill="#ff9ab8" opacity=".14"/></g>${epRep(18,i=>`<circle cx="${122+(i*37)%116}" cy="${20+(i*23)%60}" r="${i%3?1:1.700}" fill="#ffe9a8"/>`)}
+    ${[[128,72,0],[222,72,1]].map(a=>`<g transform="translate(${a[0]} ${a[1]}) rotate(${a[2]?14:-14}) scale(.95)" stroke="#1a1216" stroke-width="1.500"><path d="M2 20C-8 22-10 38 2 44C10 48 20 44 20 35C20 29 15 28 16 22C18 12 6 10 2 20Z" fill="#d79a4a"/><circle cx="8" cy="27" r="4.500" fill="#2a1710"/><path d="M6 24L4-18h5l2 42Z" fill="#5f3a22"/><rect x="2" y="-26" width="9" height="10" rx="2" fill="#2a1710"/><path d="M3 37h11" stroke="#2a1710" stroke-width="2.500"/></g>`).join('')}
+    <g stroke="#1a1216" stroke-width="1.400"><path d="M180 112V62" stroke="#c4c9d2" stroke-width="2.200"/><path d="M170 112h20" stroke="#c4c9d2" stroke-width="3"/><path d="M175 52h10l-2 12h-6Z" fill="#3c434e"/><circle cx="180" cy="51" r="6.500" fill="#c4c9d2"/><path d="M166 116h28M170 98h20v5h-20Z" fill="#8a5a34"/></g>
+    ${[[106,112],[118,117],[242,117],[254,112],[70,114],[290,114],[84,118],[276,118]].map((c,i)=>`<circle cx="${c[0]}" cy="${c[1]-13}" r="13" fill="url(#epcand)"/><rect x="${c[0]-3}" y="${c[1]-9}" width="6" height="${13+i%3}" fill="#fff3dc" stroke="#1a1216" stroke-width=".9"/><path d="M${c[0]} ${c[1]-18}q4 5 0 8q-4-3 0-8Z" fill="#ffb63d"/>`).join('')}
+    <path d="M0 124H360V134H0Z" fill="#a8703f"/><path d="M0 124H360V127H0Z" fill="#e0a868"/><path d="M0 134H360V220H0Z" fill="#170b1c"/>${epRep(17,i=>`<path d="M${i*23-8} 222c0-22 6-24 7-32c-4-5-3-17 7-17s11 12 7 17c1 8 8 10 8 32Z" transform="translate(0 ${(i*7)%11})" fill="#0f0714" stroke="#4a2450" stroke-width="1"/>`)}`,
+  skatepark:()=>`${epSky('epbg14',['#3b4f8f','#9a6aa0','#f08f6a','#ffd08a'])}<rect width="360" height="112" fill="url(#epbg14)"/>${epSun(196,92,10)}<g class="ep-bg-move">${epCloud(108,34,.9,'#b8708f','#ffc0a0')}${epCloud(216,22,.8,'#8a5f9a','#e0a0b0')}${epCloud(20,26,.9,'#8a5f9a','#e0a0b0')}${epCloud(290,50,.9,'#d9826f','#ffd0a0')}</g>
+    <path d="M0 98H360V114H0Z" fill="#3f6f94"/><path d="M168 102h56M178 107h36" stroke="#ffd9a0" stroke-width="1.800" stroke-linecap="round"/>${[[36,62,30],[300,54,34],[264,74,22],[78,76,20]].map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${100-b[1]}" fill="#4a3a63"/>${epRep(8,i=>`<rect x="${b[0]+4+(i%3)*(b[2]/3.4)}" y="${b[1]+5+Math.floor(i/3)*9}" width="3.500" height="4" fill="${i%3?'#ffcf7a':'#6b5a86'}"/>`)}`).join('')}
+    <path d="M0 112H360V220H0Z" fill="#b9b3b0"/><path d="M0 104C40 106 70 112 92 134C112 152 250 152 270 134C290 112 320 106 360 104V152H0Z" fill="#d8d2cc" stroke="#1a1216" stroke-width="1.800"/><path d="M92 134C112 152 250 152 270 134C284 150 270 172 180 172S76 150 92 134Z" fill="#9a94a0"/><path d="M0 104C40 106 70 112 92 134M360 104C320 106 290 112 270 134" stroke="#f2b705" stroke-width="3.500" fill="none"/>
+    <path d="M14 118l16-6 6 14 14-8 4 16-24 6Z" fill="#d6437a"/><path d="M310 114l20 2-6 10 18 4-14 12-18-8Z" fill="#2fa0a0"/><path d="M296 128q8-10 14 0t14 0" stroke="#f2b705" stroke-width="3" fill="none"/>
+    <g class="ep-fly"><g transform="translate(158 40) rotate(-16)" stroke="#1a1216" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round"><path d="M-2 45C6 49 36 49 46 44" stroke="#1a1216" stroke-width="6" fill="none"/><path d="M-2 45C6 49 36 49 46 44" stroke="#d1543f" stroke-width="3.500" fill="none"/><circle cx="8" cy="51" r="3.200" fill="#fff3dc"/><circle cx="35" cy="51" r="3.200" fill="#fff3dc"/><path d="M12 45L10 33L20 25L26 27L19 35L20 45Z" fill="#2f4a78"/><path d="M34 45L36 34L27 26L22 30L29 37L28 45Z" fill="#3d5f96"/><path d="M17 28L20 10L31 10L30 28Z" fill="#f2b705"/><path d="M21 13L6 6L2 10M30 13L43 4L47 7" stroke="#1a1216" stroke-width="5.500" fill="none"/><path d="M21 13L6 6L2 10M30 13L43 4L47 7" stroke="#b4714a" stroke-width="3.200" fill="none"/><circle cx="26" cy="3" r="6.500" fill="#b4714a"/><path d="M19 2C18-7 34-7 33 2L37 3H19Z" fill="#a8322b"/></g></g>`
 };
 function epCast(ep,w){return w==='a'?{name:'Alexandre',look:'alexandre'}:ep.cast[w];}
 // mood = expressão de quem está em destaque: n normal, h contente, w preocupado, a bravo, s surpreso
@@ -159,22 +201,24 @@ function vEpHome(){
   const y=now.getFullYear(),cnt=d.days.filter(k=>k.startsWith('2027')).length;
   const goal=y<2027?'Aquecendo para 2027':`Meta 2027: ${cnt} ${cnt===1?'dia':'dias'}`;
   const due=epDue(-1).length;
+  const seas=Math.ceil(EPS.length/EP_PER),sea=epSea!=null?epSea:Math.floor((n>=0?n:EPS.length-1)/EP_PER);
+  const seaTabs=seas>1?`<div class="ep-seas">${Array.from({length:seas},(_,i)=>`<button class="${i===sea?'on':''}" data-act="epSeason" data-arg="${i}" aria-pressed="${i===sea}">Temporada ${i+1}</button>`).join('')}</div>`:'';
   let card;
   if(ep){
     const going=c&&c.n===n,did=d.done[n];
     card=`<div class="ep-card">${epStage(ep,'o','')}<div class="ep-body">
-      <div class="muted small">Episódio ${n+1}. ${esc(ep.pt)}. Cerca de 10 min</div><h1>${esc(ep.title)}</h1><p class="rc">${esc(ep.recap)}</p>
+      <div class="muted small">Episódio ${n+1}: ${esc(ep.pt)}</div><h1>${esc(ep.title)}</h1><p class="rc">${esc(ep.recap)}</p>
       <div class="ep-steps">${(epDue(n).length?[`Rever ${Math.min(4,epDue(n).length)}`]:[]).concat(['Ouvir','Falar','Truque','Jogar','Cena','Quiz 013']).map((t,k)=>`<span><i>${k+1}</i>${t}</span>`).join('')}</div>
       <button class="btn" data-act="epStart" data-arg="${n}">${going?'Continuar episódio':did?'Ver de novo':'Começar episódio'}</button></div></div>`;
   }else{
-    card=`<div class="ep-card">${epStage(EPS[EPS.length-1],'o','')}<div class="ep-body"><h1>Temporada 1 completa</h1><p class="rc">Você viu os ${EPS.length} episódios. ${due?`Tem ${due} ${due===1?'frase esperando':'frases esperando'} revisão hoje.`:'As frases voltam para revisão nos próximos dias. Toque num número para ver de novo.'}</p>
+    card=`<div class="ep-card">${epStage(EPS[EPS.length-1],'o','')}<div class="ep-body"><h1>Temporada ${Math.ceil(EPS.length/EP_PER)} completa</h1><p class="rc">Você viu os ${EPS.length} episódios. ${due?`Tem ${due} ${due===1?'frase esperando':'frases esperando'} revisão hoje.`:'As frases voltam para revisão nos próximos dias. Toque num número para ver de novo.'}</p>
       ${due?'<button class="btn" data-act="epReview">Rever frases</button>':'<button class="btn" data-act="goMap">Jogar no mapa</button>'}</div></div>`;
   }
   return `<div class="epv">
     <div class="ep-top"><b>${goal}</b><span class="flame"><span class="${streak?'f':''}">🔥</span> ${streak}</span></div>
     <div class="ep-week" aria-label="Dias desta semana">${week}</div>
     ${card}
-    <div class="ep-season" aria-label="Episódios da temporada">${EPS.map((e,i)=>{const open=nx<0||i<=nx||d.done[i];return `<button class="${i===n?'sel':d.done[i]?'done':open?'':'off'}" data-act="epPick" data-arg="${i}" ${open?'':'disabled'} aria-label="Episódio ${i+1}${open?'':' (bloqueado)'}">${i+1}</button>`;}).join('')}</div>
+    ${seaTabs}<div class="ep-season" aria-label="Episódios da temporada ${sea+1}">${EPS.slice(sea*EP_PER,(sea+1)*EP_PER).map((e,k)=>{const i=sea*EP_PER+k,open=nx<0||i<=nx||d.done[i];return `<button class="${i===n?'sel':d.done[i]?'done':open?'':'off'}" data-act="epPick" data-arg="${i}" ${open?'':'disabled'} aria-label="Episódio ${i+1}${open?'':' (bloqueado)'}">${i+1}</button>`;}).join('')}</div>
     <div class="ep-links"><span><strong>${epSpoken()}</strong>${epSpoken()===1?'frase falada':'frases faladas'}</span><button class="btn link" data-act="goMap">${S.session?'Mapa: partida aberta':'Mapa de fases'}</button></div>
   </div>`;
 }
@@ -277,7 +321,7 @@ function epQuiz(k){
 }
 
 /* 2. Falar (e 4. Rever) */
-const EP_NUM={zero:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',ten:'10',twelve:'12',thirteen:'13',twenty:'20',thirty:'30'};
+const EP_NUM={zero:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',ten:'10',twelve:'12',fifty:'50',thirteen:'13',twenty:'20',thirty:'30'};
 // Palavras de som igual ou quase igual não contam como erro: o microfone escolhe uma delas ao acaso.
 const EP_SAME={junior:'jr',too:'2',to:'2',for:'4',hear:'here',their:'there',by:'buy',bye:'buy',dad:'dad',wifi:'wifi',okay:'ok',favourite:'favorite'};
 function epTok(s){return norm(String(s).replace(/wi[- ]?fi/ig,'wifi').replace(/goodnight/ig,'good night').replace(/-/g,' ')).split(' ').filter(Boolean).map(w=>EP_NUM[w]||EP_SAME[w]||w);}
@@ -524,8 +568,9 @@ const EP_ACT={
   epStart:a=>epBegin(+a),
   epReview:()=>epBegin(-1),
   epPick:a=>{epSel=+a;render();},
-  epExit:()=>{epEnter();epSel=null;view='home';render();},
-  epClose:()=>{epEnter();S.ep.cur=null;epSel=null;touch();save();view='home';render();window.scrollTo(0,0);},
+  epSeason:a=>{epSea=+a;render();},
+  epExit:()=>{epEnter();epSel=epSea=null;view='home';render();},
+  epClose:()=>{epEnter();S.ep.cur=null;epSel=epSea=null;touch();save();view='home';render();window.scrollTo(0,0);},
   epOneMore:()=>{const n=S.ep.cur.n+1;S.ep.cur=null;epBegin(n);},
   epAdvance,epQuiz:a=>epQuiz(+a),
   epHear:()=>epHear(1),epSlow:()=>epHear(.75),
